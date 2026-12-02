@@ -26,6 +26,7 @@ observeReveals();
 // ---- Scroll-linked variables ----
 const progressEls = [...document.querySelectorAll<HTMLElement | SVGElement>('[data-progress], .thread')];
 const hero = document.querySelector<HTMLElement>('[data-hero]');
+const header = document.querySelector<HTMLElement>('.site-header');
 const visible = new Set<HTMLElement>();
 const tracker = new IntersectionObserver((entries) => {
   for (const e of entries) e.isIntersecting ? visible.add(e.target as HTMLElement) : visible.delete(e.target as HTMLElement);
@@ -45,6 +46,8 @@ function frame() {
 
   const p = max > 0 ? Math.min(1, Math.max(0, y / max)).toFixed(4) : '0';
   for (const el of progressEls) el.style.setProperty('--p', p);
+  // Header stays transparent while it floats over the video hero.
+  if (hero && header) header.classList.toggle('is-over', y < heroH - 70);
   if (hero && !reduce && fine) hero.style.setProperty('--lift', Math.min(1, y / heroH).toFixed(3));
   for (const [el, r] of rects) el.style.setProperty('--py', ((r.top + r.height / 2 - vh / 2) / vh).toFixed(3));
 }

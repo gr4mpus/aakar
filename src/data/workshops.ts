@@ -260,26 +260,6 @@ export const workshops: Workshop[] = [
       { id: '1544717305-2782549b5136', caption: 'Attaching chains & earring hooks' },
     ],
   },
-  {
-    slug: 'bedazzling-workshop',
-    title: 'Bedazzling Workshop',
-    summary: 'Transform an everyday hairbrush or mini canvas into a sparkling keepsake with beads, pearls and rhinestones.',
-    lead: 'Add high-craft sparkle to everyday keepsakes—arrange pearls, faceted rhinestones, charms, and beads onto a hairbrush or mini canvas.',
-    category: 'craft',
-    accent: 'ochre',
-    mrp: 1100,
-    price: 899,
-    stock: 5,
-    duration: '75 Minutes session',
-    audience: 'Kids, Teens & Adults Friendly',
-    stamp: 'PEARLS • RHINESTONES • SPARKLE • ',
-    tags: ['Hairbrush or mini canvas', 'Pearls & rhinestones', 'Sparkling keepsake'],
-    photos: [
-      { id: '1515562141207-7a88fb7ce338', caption: 'Selecting pearls, gems & charms' },
-      { id: '1535632066927-ab7c9ab60908', caption: 'Precision gem placement' },
-      { id: '1544717305-2782549b5136', caption: 'Your sparkling studio keepsake' },
-    ],
-  },
 ];
 
 // Wikimedia only serves standard thumbnail widths.

@@ -27,6 +27,25 @@ import Icon from './Icon.astro';
     z-index: 30;
     background: rgb(250 243 235 / 0.94);
     border-bottom: 1px solid rgb(169 53 24 / 0.12);
+    transition:
+      background 0.4s ease,
+      border-color 0.4s ease,
+      color 0.4s ease;
+  }
+  /* Over the video hero: transparent, light text. */
+  .site-header.is-over {
+    background: transparent;
+    border-color: transparent;
+    color: var(--cream);
+  }
+  .site-header.is-over .minimark path:nth-child(2) {
+    fill: var(--cream);
+  }
+  .site-header.is-over .site-nav > a:hover {
+    background: rgb(250 243 235 / 0.15);
+  }
+  .site-header.is-over .site-header__progress {
+    opacity: 0;
   }
   .site-header__bar {
     display: flex;
