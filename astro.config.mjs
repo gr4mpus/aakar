@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://studioakaar.in', // TODO: confirm production domain
+  site: 'https://aakar.rahulprasad.co.in',
   trailingSlash: 'ignore',
   integrations: [sitemap()],
   build: {
