@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
 import './Footer.css';
 import MiniMark from './MiniMark';
 import Icon from './Icon';

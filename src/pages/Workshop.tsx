@@ -1,5 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useParams } from 'react-router-dom';
 import '../styles/product.css';
 import Icon from '../components/Icon';
 import Gallery from '../components/Product/Gallery';

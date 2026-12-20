@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router';
+import { Route, Routes } from 'react-router-dom';
 import './styles/tokens.css';
 import './lib/fonts';
 import { CartProvider } from './state/cart';

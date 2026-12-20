@@ -1,10 +1,10 @@
 import type { CSSProperties } from 'react';
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
 import './WorkshopCard.css';
 import Stamp from './Stamp';
 import Icon from '../Icon';
 import { categories, img, srcset, inr, type Workshop } from '../../data/workshops';
-import { desktopVT } from '../../lib/vt';
+import { useViewTransitionClick } from '../../lib/vt';
 
 type Props = { w: Workshop; index: number; hidden?: boolean };
 
@@ -12,6 +12,8 @@ export default function WorkshopCard({ w, index, hidden }: Props) {
   const num = String(index + 1).padStart(2, '0');
   const photo = w.photos[0];
   const card = photo.card ? `/media/workshops/${photo.card}` : '';
+  const href = `/workshops/${w.slug}/`;
+  const onOpen = useViewTransitionClick(href);
 
   return (
     <article
@@ -47,7 +49,7 @@ export default function WorkshopCard({ w, index, hidden }: Props) {
           </span>
         </div>
         <h3 className="ws-title">
-          <Link className="ws-link" to={`/workshops/${w.slug}/`} viewTransition={desktopVT()}>
+          <Link className="ws-link" to={href} onClick={onOpen}>
             {w.title}
           </Link>
         </h3>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate } from 'react-router-dom';
 import './Home.css';
 import Hero from '../components/Hero/Hero';
 import WorkshopCard from '../components/Workshop/WorkshopCard';

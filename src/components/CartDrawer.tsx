@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
 import './CartDrawer.css';
 import Icon from './Icon';
 import { useCart } from '../state/cart';

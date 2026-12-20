@@ -1,6 +1,6 @@
 // Build-time entry: renders each route to HTML (see scripts/prerender.mjs).
 import { renderToString } from 'react-dom/server';
-import { StaticRouter } from 'react-router';
+import { StaticRouter } from 'react-router-dom/server';
 import App from './App';
 import { headFor, headHtml } from './lib/head';
 import { fontHead } from './lib/fonts';
