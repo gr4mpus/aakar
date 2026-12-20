@@ -235,9 +235,6 @@ export const workshops: Workshop[] = [
     tags: ['Swirling impasto sky', 'Luminous highlights', 'Guided masterclass'],
     photos: [
       { wiki: STARRY, caption: 'The Starry Night — Vincent van Gogh, 1889', pos: '50% 50%' },
-      { wiki: STARRY, caption: 'Up close: the swirling sky & crescent moon', pos: '88% 18%' },
-      { wiki: STARRY, caption: 'The cypress & sleeping village', pos: '12% 70%' },
-      { id: '1460661419201-fd4cecdf8a8b', caption: 'Your guided easel setup' },
     ],
   },
 

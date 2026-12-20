@@ -1,6 +1,7 @@
 import type { MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
+import { flipToWorkshop } from './flip';
 
 /** The shared-element name: the clicked card's photo and the workshop page's
  *  first gallery image. Only ever on one element per page at a time. */
@@ -32,21 +33,34 @@ async function galleryReady(ms = 500) {
   }
 }
 
-/** onClick for a workshop card's link: swaps pages inside a View Transition so
- *  the card's photo/video glides and grows into the first gallery image. */
+const reduceMotion = () => typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Phones and touch tablets get the hand-built morph (see flip.ts). */
+const isTouch = () => matchMedia('(hover: none), (pointer: coarse), (max-width: 759px)').matches;
+
+/** onClick for a workshop card's link: the card's photo/video travels into the
+ *  first gallery image. Desktop uses a View Transition; phones use flip.ts. */
 export function useViewTransitionClick(to: string) {
   const navigate = useNavigate();
   return (e: MouseEvent<HTMLAnchorElement>) => {
-    if (!canMorph() || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (reduceMotion() || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const frame = e.currentTarget.closest('.ws-card')?.querySelector<HTMLElement>('.ws-photo__frame');
+    if (!frame) return;
+
+    if (isTouch()) {
+      e.preventDefault();
+      flipToWorkshop(frame, () => flushSync(() => navigate(to)));
+      return;
+    }
+
+    if (!canMorph()) return;
     e.preventDefault();
     // Tag only the clicked card, so it is the single element that travels.
-    const frame = e.currentTarget.closest('.ws-card')?.querySelector<HTMLElement>('.ws-photo__frame');
-    if (frame) frame.style.viewTransitionName = HERO_VT;
+    frame.style.viewTransitionName = HERO_VT;
     const t = document.startViewTransition(async () => {
-      if (frame) frame.style.viewTransitionName = '';
+      frame.style.viewTransitionName = '';
       flushSync(() => navigate(to));
       await galleryReady();
     });
-    t.finished.finally(() => frame && (frame.style.viewTransitionName = ''));
+    t.finished.finally(() => (frame.style.viewTransitionName = ''));
   };
 }
