@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Studio Akaar — Pottery & Art Workshops</title>
+  <meta name="description" content="Hands-on pottery, painting, and creative art workshops at Studio Akaar. Mobile-first booking with instant confirmation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #F9F6F0;
+      --bg-alt: #F1EBE0;
+      --surface: #FFFFFF;
+      --text: #221E1B;
+      --text-muted: #665E57;
+      --terracotta: #C2593F;
+      --terracotta-dark: #9F432C;
+      --sage: #4B5E4F;
+      --border: rgba(34, 30, 27, 0.1);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-soft: 0 12px 32px rgba(34, 30, 27, 0.06);
+      --shadow-lift: 0 20px 44px rgba(34, 30, 27, 0.12);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Ambient Background SVG Line Art */
+    .ambient-art {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.45;
+    }
+    .ambient-art svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Sticky Minimal Nav */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem clamp(1.25rem, 4vw, 3.5rem);
+      transition: background 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+    .navbar.scrolled {
+      background: rgba(249, 246, 240, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--border);
+    }
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand-dot {
+      width: 8px; height: 8px;
+      background: var(--terracotta);
+      border-radius: 50%;
+    }
+    .nav-links {
+      display: none;
+      gap: 2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .nav-links a:hover { color: var(--terracotta); }
+    .nav-cta {
+      background: var(--text);
+      color: #fff;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: transform 0.2s var(--ease-out), background 0.2s;
+    }
+    .nav-cta:hover { background: var(--terracotta); transform: translateY(-1px); }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+    }
+
+    /* Hero Section with Parallax */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 92dvh;
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      gap: 2.5rem;
+      padding: 6.5rem clamp(1.25rem, 5vw, 4rem) 4rem;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    @media (min-width: 960px) {
+      .hero { grid-template-columns: 1.15fr 0.85fr; min-height: 94dvh; }
+    }
+
+    .badge-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.95rem;
+      background: rgba(194, 89, 63, 0.11);
+      color: var(--terracotta-dark);
+      border: 1px solid rgba(194, 89, 63, 0.25);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .pulse-dot {
+      width: 7px; height: 7px;
+      background: var(--terracotta);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.6); opacity: 0.35; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      color: var(--text);
+    }
+    .hero h1 em {
+      color: var(--terracotta);
+      font-style: italic;
+    }
+    .hero p {
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      color: var(--text-muted);
+      max-width: 50ch;
+      margin-bottom: 2rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--terracotta);
+      color: #fff;
+      padding: 0.95rem 1.85rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      min-height: 48px;
+      box-shadow: 0 10px 24px rgba(194, 89, 63, 0.28);
+      transition: transform 0.25s var(--ease-out), background 0.2s;
+    }
+    .btn-primary:hover { background: var(--terracotta-dark); transform: translateY(-2px); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.95rem 1.5rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      min-height: 48px;
+      color: var(--text);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.55);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--text); background: #fff; }
+
+    /* Hero Visual Collage */
+    .hero-visual {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      align-items: end;
+    }
+    .visual-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-alt);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      will-change: transform;
+    }
+    .visual-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .visual-tall { aspect-ratio: 3/4; }
+    .visual-short { aspect-ratio: 4/5; margin-bottom: 1.5rem; }
+    .floating-chip {
+      position: absolute;
+      bottom: -0.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface);
+      padding: 0.7rem 1.15rem;
+      border-radius: 999px;
+      box-shadow: var(--shadow-lift);
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--border);
+    }
+
+    /* Promises Strip (Horizontal on Mobile & Desktop) */
+    .promises {
+      position: relative;
+      z-index: 1;
+      max-width: 1320px;
+      margin: 0 auto 4rem;
+      padding: 0 clamp(1.25rem, 5vw, 4rem);
+    }
+    .promises-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(220px, 1fr));
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 0.5rem;
+      scrollbar-width: none;
+    }
+    .promises-grid::-webkit-scrollbar { display: none; }
+    .promise-card {
+      scroll-snap-align: start;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .promise-icon {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: rgba(75, 94, 79, 0.12);
+      color: var(--sage);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+    .promise-card h4 { font-size: 0.92rem; font-weight: 700; margin-bottom: 0.15rem; }
+    .promise-card p { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* Workshops Section */
+    .section {
+      position: relative;
+      z-index: 1;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 3rem clamp(1.25rem, 5vw, 4rem) 5.5rem;
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+    }
+    @media (min-width: 768px) {
+      .section-header { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+    }
+    .section-header h2 { font-size: clamp(2.1rem, 4.5vw, 3.25rem); }
+    .section-header p { color: var(--text-muted); font-size: 0.95rem; max-width: 42ch; }
+
+    /* Category Filter Pills */
+    .filters {
+      display: flex;
+      gap: 0.55rem;
+      overflow-x: auto;
+      padding-bottom: 0.4rem;
+      margin-bottom: 2rem;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      white-space: nowrap;
+      padding: 0.6rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.65);
+      min-height: 40px;
+      transition: all 0.2s ease;
+    }
+    .filter-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    /* Workshop Grid */
+    .workshop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .w-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+      cursor: pointer;
+    }
+    .w-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lift);
+    }
+    .w-img-wrap {
+      position: relative;
+      aspect-ratio: 4/3;
+      background: var(--bg-alt);
+      overflow: hidden;
+    }
+    .w-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s var(--ease-out);
+    }
+    .w-card:hover .w-img-wrap img { transform: scale(1.06); }
+    .w-badge {
+      position: absolute;
+      top: 0.85rem; left: 0.85rem;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .w-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .w-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      margin-bottom: 0.35rem;
+    }
+    .w-body h3 {
+      font-size: 1.55rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+    .w-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+    .w-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+    .price-wrap { display: flex; align-items: baseline; gap: 0.45rem; }
+    .price-now { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+    .price-old { font-size: 0.85rem; color: var(--text-muted); text-decoration: line-through; }
+    .w-cta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Booking Bottom Sheet / Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 17, 15, 0.55);
+      backdrop-filter: blur(6px);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    @media (min-width: 768px) {
+      .modal-backdrop { align-items: center; padding: 1.5rem; }
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal-sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 580px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      border-radius: 26px 26px 0 0;
+      padding: 1.5rem 1.5rem 2rem;
+      transform: translateY(100%);
+      transition: transform 0.4s var(--ease-out);
+      position: relative;
+    }
+    @media (min-width: 768px) {
+      .modal-sheet { border-radius: 26px; transform: translateY(28px) scale(0.97); }
+    }
+    .modal-backdrop.open .modal-sheet { transform: translateY(0) scale(1); }
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--bg-alt);
+      color: var(--text);
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+    }
+    .modal-title { font-size: 2rem; margin: 0.25rem 0 0.5rem; clear: none; }
+    .modal-meta { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem; }
+    .field-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 1.15rem 0 0.5rem;
+      display: block;
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .slot-pill {
+      padding: 0.55rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--bg);
+      transition: all 0.2s;
+    }
+    .slot-pill.selected {
+      background: var(--terracotta);
+      color: #fff;
+      border-color: var(--terracotta);
+    }
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      margin-top: 1rem;
+    }
+    .qty-controls { display: flex; align-items: center; gap: 1rem; }
+    .qty-btn {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .coupon-banner {
+      margin-top: 0.9rem;
+      padding: 0.7rem 0.95rem;
+      border-radius: 12px;
+      background: rgba(75, 94, 79, 0.1);
+      color: var(--sage);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .summary-box {
+      margin: 1.25rem 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .detail-list {
+      margin: 0.5rem 0 1rem 1.1rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .detail-list li { margin-bottom: 0.3rem; }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 2.5rem clamp(1.25rem, 5vw, 4rem);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ultra-lightweight SVG Ambient Art (Zero Image Load Cost) -->
+  <div class="ambient-art" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-40,180 C240,60 460,340 820,210 C1140,95 1300,290 1480,150" stroke="#C2593F" stroke-width="1.2" stroke-opacity="0.32" />
+      <path d="M-20,660 C280,520 560,790 920,610 C1180,480 1320,650 1480,540" stroke="#4B5E4F" stroke-width="1.1" stroke-opacity="0.28" />
+    </svg>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <a href="#" class="brand">
+      <span class="brand-dot"></span>
+      Studio Akaar
+    </a>
+    <nav class="nav-links">
+      <a href="#workshops">Workshops</a>
+      <a href="#promises">The Experience</a>
+      <a href="#about">Studio</a>
+    </nav>
+    <a href="#workshops" class="nav-cta">Book a Seat</a>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="about">
+    <div data-parallax="0.12">
+      <div class="badge-open">
+        <span class="pulse-dot"></span>
+        Bookings Open
+      </div>
+      <h1>Shape clay, slow down, create <em>something real.</em></h1>
+      <p>Intimate, guided pottery and art workshops designed for beginners and curious makers. All materials included—just bring yourself and take home your finished piece.</p>
+      <div class="hero-actions">
+        <a href="#workshops" class="btn-primary">Explore 11 Workshops ↓</a>
+        <a href="#promises" class="btn-ghost">How It Works</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="visual-card visual-tall" data-parallax="-0.15">
+        <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=700&q=75" alt="Hands shaping clay on a pottery wheel" loading="eager" />
+      </div>
+      <div class="visual-card visual-short" data-parallax="0.18">
+        <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=700&q=75" alt="Canvas painting workshop" loading="eager" />
+      </div>
+      <div class="floating-chip">
+        <span>✨</span> Use code <strong>FLAT10</strong> on orders ₹1500+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Studio Promises -->
+  <section class="promises" id="promises">
+    <div class="promises-grid">
+      <div class="promise-card reveal">
+        <div class="promise-icon">🎨</div>
+        <div>
+          <h4>100% Material Included</h4>
+          <p>Clay, canvases, paints, aprons & tools ready on arrival.</p>
+        </div>
+      </div>
+      <div class="promise-card reveal">
+        <div class="promise-icon">🙌</div>
+        <div>
+          <h4>Beginner Friendly</h4>
+          <p>Step-by-step artist guidance. Zero prior experience needed.</p>
+        </div>
+      </div>
+      <div class="promise-card reveal">
+        <div class="promise-icon">🏡</div>
+        <div>
+          <h4>Take Your Art Home</h4>
+          <p>Every session ends with a finished piece made by you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workshops Catalog -->
+  <section class="section" id="workshops">
+    <div class="section-header reveal">
+      <div>
+        <h2>Upcoming Workshops</h2>
+        <p>Tap any workshop to view full details, pick a date & time slot, and reserve instantly on WhatsApp.</p>
+      </div>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-cat="All">All (11)</button>
+      <button class="filter-btn" data-cat="Pottery & Clay">Pottery & Clay</button>
+      <button class="filter-btn" data-cat="Painting">Painting</button>
+      <button class="filter-btn" data-cat="Crafts & Decor">Crafts & Decor</button>
+    </div>
+
+    <div class="workshop-grid" id="workshopGrid"></div>
+  </section>
+
+  <!-- Interactive Booking Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeModal" aria-label="Close booking sheet">×</button>
+      <div class="w-cat" id="mCategory"></div>
+      <h3 class="modal-title serif" id="mTitle"></h3>
+      <p class="modal-meta" id="mMeta"></p>
+
+      <span class="field-label">What You'll Do & Take Home</span>
+      <ul class="detail-list" id="mIncludes"></ul>
+
+      <span class="field-label">1. Choose Date</span>
+      <div class="pill-group" id="datePills"></div>
+
+      <span class="field-label">2. Choose Time Slot</span>
+      <div class="pill-group" id="timePills"></div>
+
+      <div class="qty-row">
+        <div>
+          <strong style="font-size:0.9rem;">Seats</strong>
+          <div style="font-size:0.78rem; color:var(--text-muted);">₹800 per person</div>
+        </div>
+        <div class="qty-controls">
+          <button class="qty-btn" id="qtyMinus">−</button>
+          <span id="qtyVal" style="font-weight:700; min-width:18px; text-align:center;">1</span>
+          <button class="qty-btn" id="qtyPlus">+</button>
+        </div>
+      </div>
+
+      <div class="coupon-banner" id="couponBanner">
+        Add 2+ seats (₹1500+) to unlock <strong>FLAT10</strong> (10% off automatically).
+      </div>
+
+      <div class="summary-box">
+        <span style="color:var(--text-muted); font-size:0.9rem; font-weight:600;">Total Payable</span>
+        <div>
+          <span id="totalPrice" style="font-size:1.5rem; font-weight:700;">₹800</span>
+          <span id="discountTag" style="display:none; font-size:0.78rem; color:var(--sage); font-weight:700; margin-left:0.35rem;">(10% Off)</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" style="width:100%;" id="bookWhatsappBtn">
+        Confirm via WhatsApp →
+      </button>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>Studio Akaar</strong> · Handcrafted Art & Pottery Experiences</p>
+    <p style="margin-top:0.4rem; font-size:0.78rem;">Fast, mobile-first redesign · Zero bloat · Pure CSS & JS</p>
+  </footer>
+
+  <script>
+    const WORKSHOPS = [
+      { id: 1, title: "Wheel Pottery", cat: "Pottery & Clay", price: 800, mrp: 1000, badge: "Best Seller", img: "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=600&q=75", desc: "Throw, center, and shape your own ceramic bowl or cup on the electric wheel." },
+      { id: 2, title: "Canvas Painting", cat: "Painting", price: 800, mrp: 1000, badge: "Popular", img: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=600&q=75", desc: "Create a vibrant acrylic masterpiece on a stretched cotton canvas." },
+      { id: 3, title: "Clay Fridge Magnets", cat: "Pottery & Clay", price: 800, mrp: 1000, badge: "Easy & Fun", img: "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=600&q=75", desc: "Sculpt, paint, and seal a set of quirky handmade clay magnets." },
+      { id: 4, title: "LED Moon Lamp", cat: "Crafts & Decor", price: 800, mrp: 1000, badge: "Trending", img: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=75", desc: "Build a textured lunar globe illuminated by a warm ambient LED." },
+      { id: 5, title: "Ceramic Mug Art", cat: "Pottery & Clay", price: 800, mrp: 1000, badge: "Limited Slots", img: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=75", desc: "Hand-paint your own food-safe ceramic mug with botanical or abstract motifs." },
+      { id: 6, title: "Starry Night Canvas", cat: "Painting", price: 800, mrp: 1000, badge: "Classic", img: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=600&q=75", desc: "Recreate Van Gogh's iconic swirls with guided impasto brush techniques." },
+      { id: 7, title: "Terracotta Modelling", cat: "Pottery & Clay", price: 800, mrp: 1000, badge: "Tactile", img: "https://images.unsplash.com/photo-1590422749897-47036da0b0ff?auto=format&fit=crop&w=600&q=75", desc: "Hand-build earthy planters, trinket dishes, or sculptural vases." },
+      { id: 8, title: "Paint Tote & Coasters", cat: "Crafts & Decor", price: 800, mrp: 1000, badge: "Gift Idea", img: "https://images.unsplash.com/photo-1597484661643-2f5fef640dd1?auto=format&fit=crop&w=600&q=75", desc: "Design custom fabric totes, wooden coasters, and serving trays." },
+      { id: 9, title: "Kintsugi", cat: "Crafts & Decor", price: 800, mrp: 1000, badge: "Mindful", img: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=75", desc: "Embrace the Japanese art of mending broken pottery with shimmering gold seams." },
+      { id: 10, title: "Resin Jewellery", cat: "Crafts & Decor", price: 800, mrp: 1000, badge: "New", img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=75", desc: "Encapsulate dried florals and gold leaf into wearable resin pendants." },
+      { id: 11, title: "Bedazzling", cat: "Crafts & Decor", price: 800, mrp: 1000, badge: "Sparkle", img: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=75", desc: "Customize mirrors, phone cases, or accessories with shimmering crystals." }
+    ];
+
+    const DATES = ["14 Oct", "17 Oct", "18 Oct", "21 Oct", "24 Oct", "25 Oct"];
+    const TIMES = ["11:30 AM", "2:00 PM", "4:15 PM", "6:15 PM"];
+
+    let state = { workshop: null, date: DATES[0], time: TIMES[0], qty: 1 };
+
+    const grid = document.getElementById('workshopGrid');
+    function renderWorkshops(cat = 'All') {
+      const list = cat === 'All' ? WORKSHOPS : WORKSHOPS.filter(w => w.cat === cat);
+      grid.innerHTML = list.map(w => `
+        <article class="w-card reveal" onclick="openBooking(${w.id})">
+          <div class="w-img-wrap">
+            <img src="${w.img}" alt="${w.title}" loading="lazy" />
+            <span class="w-badge">${w.badge}</span>
+          </div>
+          <div class="w-body">
+            <div class="w-cat">${w.cat}</div>
+            <h3>${w.title}</h3>
+            <p class="w-desc">${w.desc}</p>
+            <div class="w-footer">
+              <div class="price-wrap">
+                <span class="price-now">₹${w.price}</span>
+                <span class="price-old">₹${w.mrp}</span>
+              </div>
+              <span class="w-cta">Book Seat →</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      observeReveals();
+    }
+
+    // Filters
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelector('.filter-btn.active').classList.remove('active');
+        btn.classList.add('active');
+        renderWorkshops(btn.dataset.cat);
+      });
+    });
+
+    // Modal Logic
+    const backdrop = document.getElementById('modalBackdrop');
+    window.openBooking = function(id) {
+      const w = WORKSHOPS.find(x => x.id === id);
+      state = { workshop: w, date: DATES[0], time: TIMES[0], qty: 1 };
+      document.getElementById('mCategory').textContent = w.cat;
+      document.getElementById('mTitle').textContent = w.title;
+      document.getElementById('mMeta').textContent = `${w.badge} · 2 Hours · All materials included`;
+      document.getElementById('mIncludes').innerHTML = `
+        <li>Guided hands-on session with our resident artists</li>
+        <li>All studio materials, aprons, and tools provided</li>
+        <li>Take your finished <strong>${w.title}</strong> creation home</li>
+      `;
+      renderPills();
+      updatePrice();
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden', 'false');
+    };
+
+    function renderPills() {
+      document.getElementById('datePills').innerHTML = DATES.map(d =>
+        `<button class="slot-pill ${state.date === d ? 'selected' : ''}" onclick="setDate('${d}')">${d}</button>`
+      ).join('');
+      document.getElementById('timePills').innerHTML = TIMES.map(t =>
+        `<button class="slot-pill ${state.time === t ? 'selected' : ''}" onclick="setTime('${t}')">${t}</button>`
+      ).join('');
+    }
+    window.setDate = d => { state.date = d; renderPills(); };
+    window.setTime = t => { state.time = t; renderPills(); };
+
+    function updatePrice() {
+      document.getElementById('qtyVal').textContent = state.qty;
+      const subtotal = state.workshop.price * state.qty;
+      const hasDiscount = subtotal > 1500;
+      const final = hasDiscount ? Math.round(subtotal * 0.9) : subtotal;
+      document.getElementById('totalPrice').textContent = `₹${final}`;
+      document.getElementById('discountTag').style.display = hasDiscount ? 'inline' : 'none';
+      document.getElementById('couponBanner').innerHTML = hasDiscount
+        ? `🎉 <strong>FLAT10</strong> applied! You saved ₹${subtotal - final}.`
+        : `Add 2+ seats (₹1500+) to unlock <strong>FLAT10</strong> (10% off automatically).`;
+    }
+
+    document.getElementById('qtyMinus').onclick = () => { if (state.qty > 1) { state.qty--; updatePrice(); } };
+    document.getElementById('qtyPlus').onclick = () => { if (state.qty < 10) { state.qty++; updatePrice(); } };
+    document.getElementById('closeModal').onclick = () => backdrop.classList.remove('open');
+    backdrop.addEventListener('click', e => { if (e.target === backdrop) backdrop.classList.remove('open'); });
+
+    document.getElementById('bookWhatsappBtn').onclick = () => {
+      const subtotal = state.workshop.price * state.qty;
+      const final = subtotal > 1500 ? Math.round(subtotal * 0.9) : subtotal;
+      const msg = `Hi Studio Akaar! I'd like to book:\n• Workshop: ${state.workshop.title}\n• Date: ${state.date}\n• Time: ${state.time}\n• Seats: ${state.qty}\n• Total: ₹${final}${subtotal > 1500 ? ' (FLAT10 applied)' : ''}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    };
+
+    // Lightweight Parallax & Sticky Nav
+    const navbar = document.getElementById('navbar');
+    const parallaxEls = document.querySelectorAll('[data-parallax]');
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 30);
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const y = window.scrollY;
+          parallaxEls.forEach(el => {
+            const speed = parseFloat(el.dataset.parallax);
+            el.style.transform = `translate3d(0, ${y * speed}px, 0)`;
+          });
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    // Scroll Reveal Observer
+    function observeReveals() {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    }
+
+    renderWorkshops();
+  </script>
+</body>
+</html>
