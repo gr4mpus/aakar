@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aakar.rahulprasad.co.in/sitemap-index.xml
+Sitemap: https://studioakaar.com/sitemap-index.xml

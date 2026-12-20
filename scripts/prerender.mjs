@@ -23,7 +23,7 @@ for (const url of routes) {
 }
 fs.writeFileSync(path.join(dist, '404.html'), page('/404/'));
 
-const site = 'https://aakar.rahulprasad.co.in';
+const site = 'https://studioakaar.com';
 const urls = routes.map((u) => `<url><loc>${site}${u}</loc></url>`).join('');
 fs.writeFileSync(path.join(dist, 'sitemap-0.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`);
 fs.writeFileSync(

@@ -2,7 +2,7 @@
 export const site = {
   name: 'Studio Akaar',
   tagline: 'Create · Connect · Express',
-  url: 'https://aakar.rahulprasad.co.in',
+  url: 'https://studioakaar.com',
   /** International format without "+" or spaces, e.g. "919876543210". Empty = WhatsApp lets the user pick a chat. */
   whatsapp: '918796772606',
   instagram: 'https://www.instagram.com/studioakaar.co/',
