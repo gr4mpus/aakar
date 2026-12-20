@@ -5,7 +5,6 @@ import Stamp from './Stamp';
 import CardVideo from './CardVideo';
 import Icon from '../Icon';
 import { categories, img, srcset, inr, type Workshop } from '../../data/workshops';
-import { useViewTransitionClick } from '../../lib/vt';
 
 type Props = { w: Workshop; index: number; hidden?: boolean };
 
@@ -14,7 +13,6 @@ export default function WorkshopCard({ w, index, hidden }: Props) {
   const photo = w.photos[0];
   const card = photo.card ? `/media/workshops/${photo.card}` : '';
   const href = `/workshops/${w.slug}/`;
-  const onOpen = useViewTransitionClick(href);
 
   // Warm the cache with the workshop page's first gallery image (the poster for
   // videos) as the card nears the screen, so the open animation lands instantly.
@@ -48,10 +46,7 @@ export default function WorkshopCard({ w, index, hidden }: Props) {
       <div className="ws-photo" data-parallax="">
         <span className="ws-photo__blob" />
         <div
-          className="ws-photo__frame"
-          data-align={(photo.cardAlign ?? [0, 0, 1, 1]).join(',')}
-          data-look={!photo.card ? 'none' : w.slug === 'wheel-pottery' ? 'strong' : 'warm'}
-        >
+          className="ws-photo__frame">
           <img
             src={card ? `${card}-720.jpg` : img(photo, 720, 540)}
             style={!card && photo.pos ? { objectPosition: photo.pos } : undefined}
@@ -76,7 +71,7 @@ export default function WorkshopCard({ w, index, hidden }: Props) {
           </span>
         </div>
         <h3 className="ws-title">
-          <Link className="ws-link" to={href} onClick={onOpen}>
+          <Link className="ws-link" to={href}>
             {w.title}
           </Link>
         </h3>

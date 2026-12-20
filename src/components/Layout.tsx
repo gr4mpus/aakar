@@ -24,8 +24,9 @@ export default function Layout() {
     }
     applyHead(headFor(pathname));
     const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
-    if (target) target.scrollIntoView();
-    else window.scrollTo(0, 0);
+    // 'instant': the page-wide smooth scrolling must not animate this jump.
+    if (target) target.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname]);
 
   // Same-page hash links (e.g. "Workshops" while already on the home page).

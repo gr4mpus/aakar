@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import Icon from '../Icon';
 import Stamp from '../Workshop/Stamp';
 import { img, srcset, type Workshop } from '../../data/workshops';
-import { HERO_VT } from '../../lib/vt';
 
 // Photo carousel on native scroll-snap; buttons/thumbs just scroll, and the
 // active slide is derived from scroll position so swipes stay in sync.
@@ -60,7 +59,7 @@ export default function Gallery({ w, index }: { w: Workshop; index: number }) {
     <section className="gallery" aria-label={`${w.title} photos`} data-parallax="">
       <div className="gallery__stage">
         <span className="gallery__blob" />
-        <div className="gallery__frame" style={{ viewTransitionName: HERO_VT }}>
+        <div className="gallery__frame">
           <ul
             className="gallery__track"
             ref={track}
