@@ -15,7 +15,7 @@ const app = (
 );
 
 const root = document.getElementById('root')!;
-if (root.hasChildNodes()) hydrateRoot(root, app);
+if (root.firstElementChild) hydrateRoot(root, app);
 else {
   // Dev server: no pre-rendered HTML, so add the font face here.
   const style = document.createElement('style');
