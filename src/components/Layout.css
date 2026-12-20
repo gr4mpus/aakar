@@ -1,0 +1,18 @@
+.shell {
+  position: relative;
+  z-index: 1;
+  /* `clip`, never `hidden`: hidden turns the shell into its own vertical
+     scroll box, and iOS then rubber-bands it back up while you scroll. */
+  overflow-x: clip;
+}
+
+/* Page-to-page morphs on desktop only; phones get a plain, instant navigation. */
+@media (hover: hover) and (pointer: fine) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}

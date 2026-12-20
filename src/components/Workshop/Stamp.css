@@ -1,0 +1,36 @@
+.stamp {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+}
+.stamp svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Rotating inside the SVG keeps the element's box fixed — rotating the box
+   itself made iOS re-zoom the page every scroll frame. */
+.stamp__spin {
+  transform-box: view-box;
+  transform-origin: 50px 50px;
+  transform: rotate(calc(var(--py, 0) * 160deg));
+}
+.stamp__ring {
+  fill: var(--cream);
+  stroke: var(--terracotta);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 3;
+}
+.stamp text {
+  fill: var(--terracotta);
+  font: 700 7.6px var(--sans);
+  letter-spacing: 0.08em;
+}
+.stamp b {
+  position: relative;
+  font: 600 1.35rem/1 var(--serif);
+  color: var(--ink);
+}

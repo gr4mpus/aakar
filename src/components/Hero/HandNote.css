@@ -1,0 +1,15 @@
+.handnote {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.hn-line {
+  fill: var(--terracotta);
+}
+.hn-doodle {
+  fill: none;
+  stroke: var(--terracotta);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

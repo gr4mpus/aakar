@@ -1,0 +1,78 @@
+import type { CSSProperties } from 'react';
+import { Link } from 'react-router';
+import './WorkshopCard.css';
+import Stamp from './Stamp';
+import Icon from '../Icon';
+import { categories, img, srcset, inr, type Workshop } from '../../data/workshops';
+import { desktopVT } from '../../lib/vt';
+
+type Props = { w: Workshop; index: number; hidden?: boolean };
+
+export default function WorkshopCard({ w, index, hidden }: Props) {
+  const num = String(index + 1).padStart(2, '0');
+  const photo = w.photos[0];
+  const card = photo.card ? `/media/workshops/${photo.card}` : '';
+
+  return (
+    <article
+      className={`ws-card shape-${index % 5}`}
+      data-cat={w.category}
+      data-reveal=""
+      hidden={hidden}
+      style={{ '--accent': `var(--${w.accent})`, '--d': (index % 2) * 90 } as CSSProperties}
+    >
+      <div className="ws-photo" data-parallax="">
+        <span className="ws-photo__blob" />
+        <div className="ws-photo__frame" style={{ viewTransitionName: `ws-${w.slug}` }}>
+          <img
+            src={card ? `${card}-720.jpg` : img(photo, 720, 540)}
+            style={!card && photo.pos ? { objectPosition: photo.pos } : undefined}
+            srcSet={card ? `${card}-720.jpg 720w, ${card}-1080.jpg 1080w` : srcset(photo, 0.75)}
+            sizes="(min-width: 900px) 520px, 92vw"
+            width="720"
+            height="540"
+            alt={`${w.title} workshop at Studio Akaar — ${photo.caption.toLowerCase()}`}
+            loading={index < 1 ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+        </div>
+        <Stamp id={w.slug} text={w.stamp} center={num} className="ws-photo__stamp" />
+      </div>
+
+      <div className="ws-body">
+        <div className="ws-meta">
+          <span className="ws-cat">{categories[w.category]}</span>
+          <span className="pill">
+            <Icon name="users" size={14} /> {w.audience}
+          </span>
+        </div>
+        <h3 className="ws-title">
+          <Link className="ws-link" to={`/workshops/${w.slug}/`} viewTransition={desktopVT()}>
+            {w.title}
+          </Link>
+        </h3>
+        <svg className="brushline" data-parallax="" viewBox="0 0 280 10" preserveAspectRatio="none" aria-hidden="true">
+          <path pathLength="1" d="M2 6Q95 1 190 6T276 4" />
+        </svg>
+        <p className="ws-summary">{w.summary}</p>
+        <ul className="ws-tags" data-stagger="">
+          {w.tags.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+        <div className="ws-foot">
+          <span className="ws-dur">
+            <Icon name="clock" size={16} /> {w.duration.replace(' session', '')}
+          </span>
+          <span className="ws-price">
+            <del>{inr(w.mrp)}</del>
+            <strong>{inr(w.price)}</strong>
+          </span>
+          <span className="ws-cta" aria-hidden="true">
+            Book <Icon name="arrow" size={16} />
+          </span>
+        </div>
+      </div>
+    </article>
+  );
+}
