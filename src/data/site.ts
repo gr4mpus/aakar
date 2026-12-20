@@ -12,7 +12,7 @@ export const site = {
 export const schedule = {
   /** How many upcoming days (starting today) are bookable. Dates are generated in the browser. */
   days: 10,
-  times: ['11:30 am', '1:00 pm', '3:00 pm', '4:30 pm', '6:15 pm'],
+  times: ['11:30 am', '1:00 pm', '3:00 pm', '4:30 pm', '6:00 pm'],
   /** Most participants per booking request. */
   maxQty: 10,
 };
