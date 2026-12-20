@@ -1,7 +1,7 @@
 // Studio-wide settings. Fill the TODOs before launch.
 export const site = {
   name: 'Studio Akaar',
-  tagline: 'Create · Connect · Express',
+  tagline: 'Create. Connect. Express.',
   url: 'https://studioakaar.com',
   /** International format without "+" or spaces, e.g. "919876543210". Empty = WhatsApp lets the user pick a chat. */
   whatsapp: '918796772606',

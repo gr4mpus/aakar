@@ -15,28 +15,10 @@
   max-width: 560px;
   margin: 0 auto;
 }
-/* The charcoal crescent would vanish on the dark footer. */
-.site-footer .minimark path:nth-child(2) {
-  fill: var(--cream);
-}
-.site-footer__word {
-  margin: 10px 0 0;
-  font: 600 0.75rem/1 var(--sans);
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
-}
-.site-footer__word span {
+.site-footer__logo {
   display: block;
-  margin-top: 4px;
-  font: 600 2.6rem/1 var(--serif);
-  letter-spacing: 0.3em;
-  text-transform: none;
-}
-.site-footer__tag {
-  margin: 0;
-  font: 600 0.66rem/1 var(--sans);
-  letter-spacing: 0.24em;
-  color: var(--ochre);
+  width: 150px;
+  height: auto;
 }
 .site-footer__links {
   display: flex;

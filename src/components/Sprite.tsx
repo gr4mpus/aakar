@@ -1,10 +1,28 @@
 // One inline sprite per page; icons reference it with <use href="#i-name">.
+import { logoArt as a, LOGO_COLORS as c } from './Logo/art';
 export default function Sprite() {
   return (
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
       <defs>
         <path id="i-leaf-shape" d="M0 0C5-7 15-9 24-6C17 1 8 4 0 0Z" />
       </defs>
+      {/* The Studio Akaar logo (traced from the official PDF, exact colours). */}
+      <symbol id="i-emblem" viewBox="2 0 492 516">
+        <path fill={c.ochre} fillRule="evenodd" d={a.blob} />
+        <path fill={c.charcoal} fillRule="evenodd" d={a.cres} />
+        <path fill={c.terracotta} fillRule="evenodd" d={a.pot} />
+        <path fill={c.brush} fillRule="evenodd" d={a.streak} />
+      </symbol>
+      <symbol id="i-wordmark" viewBox="34 536 432 124">
+        <path fill={c.word} fillRule="evenodd" d={a.studio} />
+        <path fill={c.word} fillRule="evenodd" d={a.akaar} />
+      </symbol>
+      <symbol id="i-logo" viewBox="0 0 500 712">
+        <use href="#i-emblem" x="2" y="0" width="492" height="516" />
+        <path fill={c.word} fillRule="evenodd" d={a.studio} />
+        <path fill={c.word} fillRule="evenodd" d={a.akaar} />
+        <path fill={c.tagline} fillRule="evenodd" d={a.tagline} />
+      </symbol>
       <symbol id="i-branch" viewBox="0 0 80 160">
         <path d="M40 158C38 120 44 80 36 40C33 26 36 12 42 2" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
         <g fill="currentColor">

@@ -22,9 +22,10 @@ export default function Header() {
       <div className="site-header__bar">
         <Link className="brand" to="/" aria-label="Studio Akaar — home">
           <MiniMark size={30} />
-          <span className="brand__word">
-            <small>Studio</small>akaar
-          </span>
+          {/* "STUDIO akaar" lettering from the logo artwork */}
+          <svg className="brand__word" viewBox="0 0 432 124" width="98" height="28" aria-hidden="true">
+            <use href="#i-wordmark" />
+          </svg>
         </Link>
         <nav className="site-nav" aria-label="Primary">
           <Link to="/#workshops">Workshops</Link>

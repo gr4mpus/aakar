@@ -15,9 +15,6 @@
   border-color: transparent;
   color: var(--cream);
 }
-.site-header.is-over .minimark path:nth-child(2) {
-  fill: var(--cream);
-}
 .site-header.is-over .site-nav > a:hover {
   background: rgb(250 243 235 / 0.15);
 }
@@ -46,14 +43,9 @@
   transform: rotate(-8deg) scale(1.06);
 }
 .brand__word {
-  display: grid;
-  font: 600 1.45rem/0.8 var(--serif);
-  letter-spacing: 0.08em;
-}
-.brand__word small {
-  font: 600 0.5rem/1 var(--sans);
-  letter-spacing: 0.42em;
-  margin-bottom: 3px;
+  display: block;
+  width: auto;
+  height: 28px;
 }
 .site-nav {
   display: flex;

@@ -78,7 +78,7 @@ export const workshops: Workshop[] = [
     stamp: 'WHEEL • THROWING • CERAMIC • ',
     tags: ['Potter’s wheel', 'Centering & pulling', '2 ceramic pieces'],
     photos: [
-      { local: 'wheel-pottery', caption: 'Centering & shaping on the wheel', card: 'wheel-pottery-card' },
+      { local: 'wheel-pottery', video: 'wheel-pottery', caption: 'Centering & shaping on the wheel', card: 'wheel-pottery-card', cardVideo: 'wheel-pottery-card' },
       { local: 'wheel-pottery-2', caption: 'Clay hands, happy faces' },
       { local: 'wheel-pottery-3', caption: 'Your creations, ready to take home' },
       { local: 'wheel-pottery-4', caption: 'Smiles, vases & bowls from one session' },
@@ -257,10 +257,12 @@ export const workshops: Workshop[] = [
     stamp: 'TOTE • COASTERS • PLATTER • TRAY • ',
     tags: ['Cotton tote bags', 'Wooden coasters & trays', 'Everyday art'],
     photos: [
-      { id: '1460661419201-fd4cecdf8a8b', caption: 'Custom botanical & abstract motifs' },
-      { id: '1513364776144-60967b0f800f', caption: 'Fabric & wood pigment techniques' },
-      { id: '1544717305-2782549b5136', caption: 'Sealing coasters & platter trays' },
+      { local: 'tote', video: 'tote', caption: 'Painting a moonlit night on a board', card: 'tote-card', cardVideo: 'tote-card' },
+      { local: 'tote-2', caption: 'Three friends in saris, on a platter' },
+      { local: 'tote-3', caption: 'Boards painted your way' },
+      { local: 'tote-4', caption: 'Sunflowers on a tote bag' },
     ],
+
   },
   {
     slug: 'kintsugi-workshop',
@@ -277,10 +279,11 @@ export const workshops: Workshop[] = [
     stamp: 'KINTSUGI • GOLDEN JOINERY • ',
     tags: ['Japanese philosophy', 'Gold joinery', 'Ceramic bowl included'],
     photos: [
-      { id: '1610701596007-11502861dcfa', caption: 'Mindful ceramic joinery prep' },
-      { id: '1565193566173-7a0ee3dbe261', caption: 'Tracing golden veins & seams' },
-      { id: '1578749556568-bc2c40e68b61', caption: 'Dusting mica gold & polishing' },
+      { local: 'kintsugi-3', video: 'kintsugi-3', caption: 'Filling each crack with gold', card: 'kintsugi-card', cardVideo: 'kintsugi-card' },
+      { local: 'kintsugi-2', video: 'kintsugi-2', caption: 'Painting golden seams inside the bowl' },
+      { local: 'kintsugi', video: 'kintsugi', caption: 'A mended bowl, its cracks traced in gold' },
     ],
+
   },
   {
     slug: 'resin-jewellery',

@@ -1,8 +1,5 @@
 /* ---------- Full-bleed video hero (sits under the transparent header) ---------- */
 .hero {
-  /* light-on-dark logo + copy */
-  --c-charcoal: var(--cream);
-  --logo-ink: var(--cream);
   position: relative;
   display: grid;
   align-content: center;
@@ -55,7 +52,8 @@
   width: 100%;
 }
 .hero__logo {
-  width: min(62vw, 340px);
+  /* Portrait logo (500 x 712): sized so it is about as tall as before. */
+  width: min(44vw, 220px);
 }
 .hero__note {
   --terracotta: #f3c9ad; /* soft peach reads on the video */
@@ -232,7 +230,7 @@
     padding-top: 84px;
   }
   .hero__logo {
-    width: 290px;
+    width: 205px;
   }
   .hero__note {
     left: calc(50% + 170px) !important;

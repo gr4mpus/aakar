@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import './Footer.css';
-import MiniMark from './MiniMark';
 import Icon from './Icon';
 import { site, waLink } from '../data/site';
 
@@ -8,11 +7,10 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="site-footer__inner" data-reveal="">
-        <MiniMark size={56} />
-        <p className="site-footer__word">
-          Studio <span>akaar</span>
-        </p>
-        <p className="site-footer__tag">Create · Connect · Express</p>
+        {/* The full Studio Akaar logo (official artwork) */}
+        <svg className="site-footer__logo" viewBox="0 0 500 712" width="150" height="214" role="img" aria-label="Studio Akaar — Create. Connect. Express.">
+          <use href="#i-logo" />
+        </svg>
         <div className="site-footer__links">
           <Link className="pill" to="/#workshops">
             <Icon name="vase" size={16} /> Workshops
