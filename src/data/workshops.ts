@@ -14,6 +14,10 @@ export interface Photo {
   local?: string;
   /** Optional landscape crop for the home-page card: "<name>" → <name>-720/1200.jpg */
   card?: string;
+  /** Where this photo's gallery image sits relative to its home-card image, as
+   *  [x, y, width, height] in card-image units — lets the open animation line the
+   *  two up exactly (same subject, same spot) before it grows. Default: same image. */
+  cardAlign?: [number, number, number, number];
   /** Looping clip for the home-page card: "<name>" → <name>.mp4, with the card image as its poster. */
   cardVideo?: string;
   /** Short looping clip for the workshop gallery: "<name>" → <name>.mp4 (the photo files are its poster). */
@@ -78,7 +82,7 @@ export const workshops: Workshop[] = [
     stamp: 'WHEEL • THROWING • CERAMIC • ',
     tags: ['Potter’s wheel', 'Centering & pulling', '2 ceramic pieces'],
     photos: [
-      { local: 'wheel-pottery', video: 'wheel-pottery', caption: 'Centering & shaping on the wheel', card: 'wheel-pottery-card', cardVideo: 'wheel-pottery-card' },
+      { local: 'wheel-pottery', video: 'wheel-pottery', caption: 'Centering & shaping on the wheel', card: 'wheel-pottery-card', cardAlign: [0.0, -0.7654, 1.0, 1.6296], cardVideo: 'wheel-pottery-card' },
       { local: 'wheel-pottery-2', caption: 'Clay hands, happy faces' },
       { local: 'wheel-pottery-3', caption: 'Your creations, ready to take home' },
       { local: 'wheel-pottery-4', caption: 'Smiles, vases & bowls from one session' },
@@ -104,7 +108,7 @@ export const workshops: Workshop[] = [
     stamp: 'RAW EARTH • TERRACOTTA • FORM • ',
     tags: ['Natural terracotta', 'Coil, slab & pinch', 'Earthy relief art'],
     photos: [
-      { local: 'terracotta', caption: 'Hand-built fairy houses, ready to dry', card: 'terracotta-card' },
+      { local: 'terracotta', caption: 'Hand-built fairy houses, ready to dry', card: 'terracotta-card', cardAlign: [0.1803, -0.0811, 0.6533, 1.0647] },
       { local: 'terracotta-2', caption: 'Little sculptors, proud results' },
       { local: 'terracotta-3', caption: 'Nameplates & lanterns, made by hand' },
       { local: 'terracotta-4', caption: 'A cottage of your own' },
@@ -124,7 +128,7 @@ export const workshops: Workshop[] = [
     stamp: 'ACRYLIC • CANVAS • BRUSHWORK • ',
     tags: ['Stretched canvas', 'Acrylic techniques', 'Ready to hang'],
     photos: [
-      { local: 'canvas', caption: 'Silhouette at sunset, painted in a session', card: 'canvas-card' },
+      { local: 'canvas', caption: 'Silhouette at sunset, painted in a session', card: 'canvas-card', cardAlign: [0.0, -0.4608, 1.0, 1.6296] },
       { local: 'canvas-2', caption: 'A golden sky, framed by trees' },
       { local: 'canvas-3', caption: 'Moonlit waves with pearl surf' },
       { local: 'canvas-4', caption: 'Two canvases, two moods' },
@@ -148,7 +152,7 @@ export const workshops: Workshop[] = [
     tags: ['10×12 inch canvas', 'Texture paste & knives', 'Raised 3D finish'],
     takeHome: ['Your textured canvas, size 10×12 inch'],
     photos: [
-      { local: 'texture', caption: 'Raised sunflowers, made in one session', card: 'texture-card' },
+      { local: 'texture', caption: 'Raised sunflowers, made in one session', card: 'texture-card', cardAlign: [-0.13, -0.7413, 1.26, 2.0533] },
       { local: 'texture-2', caption: 'Sunflowers with sculpted petals', pos: '50% 100%' },
       { local: 'texture-3', caption: 'Lotus jharokha with mirror mosaic', pos: '50% 100%' },
       { local: 'texture-4', caption: 'Thick palette-knife blooms' },
@@ -168,7 +172,7 @@ export const workshops: Workshop[] = [
     stamp: 'HANDMADE • MINIATURE • CLAY • ',
     tags: ['Miniature sculpting', 'Vibrant painting', 'Set of custom magnets'],
     photos: [
-      { local: 'magnets', caption: 'Watermelon chopping-board magnet', card: 'magnets-card' },
+      { local: 'magnets', caption: 'Watermelon chopping-board magnet', card: 'magnets-card', cardAlign: [-0.0231, -0.5216, 1.1631, 1.8954] },
       { local: 'magnets-2', caption: 'A bowl of noodles, chopsticks and all' },
       { local: 'magnets-3', caption: 'Dosa on a banana leaf with chutneys' },
       { local: 'magnets-4', caption: 'Tacos on a tiny serving tray' },
@@ -190,7 +194,7 @@ export const workshops: Workshop[] = [
     stamp: 'GLOWING • CRATER • MOON LAMP • ',
     tags: ['Crater texture paste', 'Warm LED globe', 'Magical room decor'],
     photos: [
-      { local: 'moon', caption: 'A glowing crater moon, made by hand', card: 'moon-card' },
+      { local: 'moon', caption: 'A glowing crater moon, made by hand', card: 'moon-card', cardAlign: [0.0863, -0.1863, 0.8272, 1.3481] },
       { local: 'moon-2', caption: 'Crescent moon with the little prince' },
       { local: 'moon-3', video: 'moon-3', caption: 'Lit up and ready to take home' },
       { local: 'moon-4', caption: 'Two moons, two makers' },
@@ -212,7 +216,7 @@ export const workshops: Workshop[] = [
     stamp: 'CERAMIC MUG • 3D CLAY RELIEF • ',
     tags: ['3D mug appliqué', 'Custom handle & motif', 'Personalized keepsake'],
     photos: [
-      { local: 'mug', video: 'mug', caption: 'Painting raised clay flowers on a mug', card: 'mug-card', cardVideo: 'mug-card' },
+      { local: 'mug', video: 'mug', caption: 'Painting raised clay flowers on a mug', card: 'mug-card', cardAlign: [0.1389, -0.3889, 1.0, 1.6296], cardVideo: 'mug-card' },
       { local: 'mug-2', caption: 'Three friends, three personal mugs' },
       { local: 'mug-3', video: 'mug-3', caption: 'Pressing clay petals onto the mug' },
       { local: 'mug-4', caption: 'Proud of her finished mug' },
@@ -254,7 +258,7 @@ export const workshops: Workshop[] = [
     stamp: 'TOTE • COASTERS • PLATTER • TRAY • ',
     tags: ['Cotton tote bags', 'Wooden coasters & trays', 'Everyday art'],
     photos: [
-      { local: 'tote', video: 'tote', caption: 'Painting a moonlit night on a board', card: 'tote-card', cardVideo: 'tote-card' },
+      { local: 'tote', video: 'tote', caption: 'Painting a moonlit night on a board', card: 'tote-card', cardAlign: [0.0, -0.4568, 1.0, 1.6296], cardVideo: 'tote-card' },
       { local: 'tote-2', caption: 'Three friends in saris, on a platter' },
       { local: 'tote-3', caption: 'Boards painted your way' },
       { local: 'tote-4', caption: 'Sunflowers on a tote bag' },
@@ -276,7 +280,7 @@ export const workshops: Workshop[] = [
     stamp: 'KINTSUGI • GOLDEN JOINERY • ',
     tags: ['Japanese philosophy', 'Gold joinery', 'Ceramic bowl included'],
     photos: [
-      { local: 'kintsugi-3', video: 'kintsugi-3', caption: 'Filling each crack with gold', card: 'kintsugi-card', cardVideo: 'kintsugi-card' },
+      { local: 'kintsugi-3', video: 'kintsugi-3', caption: 'Filling each crack with gold', card: 'kintsugi-card', cardAlign: [0.1087, -0.0629, 0.7826, 1.2766], cardVideo: 'kintsugi-card' },
       { local: 'kintsugi-2', video: 'kintsugi-2', caption: 'Painting golden seams inside the bowl' },
       { local: 'kintsugi', video: 'kintsugi', caption: 'A mended bowl, its cracks traced in gold' },
     ],
@@ -297,7 +301,7 @@ export const workshops: Workshop[] = [
     stamp: 'BOTANICAL • RESIN • JEWELLERY • ',
     tags: ['Pressed dried flowers', 'Pendants & earrings', 'Gold foil & pigments'],
     photos: [
-      { local: 'resin', caption: 'Pressed daisy jhumkas, set in resin', card: 'resin-card' },
+      { local: 'resin', caption: 'Pressed daisy jhumkas, set in resin', card: 'resin-card', cardAlign: [0.0, -0.3261, 1.0, 1.6293] },
     ],
   },
 ];

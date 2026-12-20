@@ -47,7 +47,11 @@ export default function WorkshopCard({ w, index, hidden }: Props) {
     >
       <div className="ws-photo" data-parallax="">
         <span className="ws-photo__blob" />
-        <div className="ws-photo__frame">
+        <div
+          className="ws-photo__frame"
+          data-align={(photo.cardAlign ?? [0, 0, 1, 1]).join(',')}
+          data-look={!photo.card ? 'none' : w.slug === 'wheel-pottery' ? 'strong' : 'warm'}
+        >
           <img
             src={card ? `${card}-720.jpg` : img(photo, 720, 540)}
             style={!card && photo.pos ? { objectPosition: photo.pos } : undefined}
