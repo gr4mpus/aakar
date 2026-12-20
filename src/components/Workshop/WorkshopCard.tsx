@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import './WorkshopCard.css';
 import Stamp from './Stamp';
@@ -16,8 +16,29 @@ export default function WorkshopCard({ w, index, hidden }: Props) {
   const href = `/workshops/${w.slug}/`;
   const onOpen = useViewTransitionClick(href);
 
+  // Warm the cache with the workshop page's first gallery image (the poster for
+  // videos) as the card nears the screen, so the open animation lands instantly.
+  const cardRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        const pre = new Image();
+        pre.decoding = 'async';
+        pre.src = img(photo, 900, 1100);
+      },
+      { rootMargin: '400px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [photo]);
+
   return (
     <article
+      ref={cardRef}
       className={`ws-card shape-${index % 5}`}
       data-cat={w.category}
       data-reveal=""

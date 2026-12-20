@@ -51,7 +51,7 @@ function cardLayer(frameEl: HTMLElement): HTMLElement {
 }
 
 /** The gallery's first image (or the first video's poster), styled like the original. */
-async function galleryLayer(maxWait: number): Promise<{ el: HTMLImageElement; frameEl: HTMLElement } | null> {
+async function galleryLayer(maxWait: number): Promise<{ el: HTMLImageElement; frameEl: HTMLElement; ready: boolean } | null> {
   const frameEl = document.querySelector<HTMLElement>('.gallery__frame');
   const slide = document.querySelector<HTMLElement>('.gallery__slide');
   if (!frameEl || !slide) return null;
@@ -60,6 +60,7 @@ async function galleryLayer(maxWait: number): Promise<{ el: HTMLImageElement; fr
   const img = new Image();
   img.src = src;
   await Promise.race([img.decode().catch(() => {}), wait(maxWait)]);
+  const ready = img.complete && img.naturalWidth > 0;
   const cs = getComputedStyle(media);
   Object.assign(img.style, {
     position: 'absolute',
@@ -71,7 +72,7 @@ async function galleryLayer(maxWait: number): Promise<{ el: HTMLImageElement; fr
     transform: cs.transform === 'none' ? '' : cs.transform,
     opacity: '0',
   });
-  return { el: img, frameEl };
+  return { el: img, frameEl, ready };
 }
 
 /** Runs the phone morph. `go` performs the route change (synchronously). */
@@ -121,23 +122,29 @@ export async function flipToWorkshop(cardFrame: HTMLElement, go: () => void) {
   // 2. load: switch route underneath (the layout scrolls to the top), wait for the gallery.
   go();
   await frame();
-  const target = await galleryLayer(600);
+  const target = await galleryLayer(450);
   if (!target) {
     veil.remove();
     fly.remove();
     return;
   }
-  const { el: galleryImg, frameEl: galleryFrame } = target;
+  const { el: galleryImg, frameEl: galleryFrame, ready } = target;
   galleryFrame.style.visibility = 'hidden';
   fly.append(galleryImg);
   await frame();
   const to = galleryFrame.getBoundingClientRect();
   const toRadius = getComputedStyle(galleryFrame).borderRadius;
 
-  // 3. swap: still lifted in place, dissolve to the gallery's own image.
-  const cardEl = fly.firstElementChild as HTMLElement;
-  await galleryImg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: T_SWAP, easing: 'ease', fill: 'forwards' }).finished;
-  cardEl.remove();
+  // 3. swap: still lifted in place, dissolve to the gallery's own image — but only
+  //    once it has really loaded. On a slow connection the card's picture flies
+  //    instead and simply dissolves onto the gallery at the end (never a blank box).
+  if (ready) {
+    const cardEl = fly.firstElementChild as HTMLElement;
+    await galleryImg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: T_SWAP, easing: 'ease', fill: 'forwards' }).finished;
+    cardEl.remove();
+  } else {
+    galleryImg.remove();
+  }
 
   // 4. fly: from the (lifted) card box to the gallery frame; the veil lifts underneath.
   const fromBox = {
@@ -165,7 +172,7 @@ export async function flipToWorkshop(cardFrame: HTMLElement, go: () => void) {
   // 5. land: reveal the real gallery under the copy, then dissolve the copy.
   galleryFrame.style.visibility = '';
   await frame();
-  await fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease', fill: 'forwards' }).finished;
+  await fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ready ? 160 : 320, easing: 'ease', fill: 'forwards' }).finished;
   fly.remove();
   veil.remove();
 }
