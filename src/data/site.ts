@@ -15,6 +15,8 @@ export const schedule = {
   times: ['11:30 am', '1:00 pm', '3:00 pm', '4:30 pm', '6:00 pm'],
   /** Most participants per booking request. */
   maxQty: 10,
+  /** Days of the week the studio is closed (0 = Sunday … 6 = Saturday). */
+  closedWeekdays: [1], // Mondays
 };
 
 export const refundPolicy = {

@@ -6,13 +6,41 @@
   overflow-x: clip;
 }
 
-/* Page-to-page morphs on desktop only; phones get a plain, instant navigation. */
-@media (hover: hover) and (pointer: fine) {
-  @view-transition {
-    navigation: auto;
+/* ---------- Card → workshop page morph (View Transitions) ----------
+   The clicked card's photo/video ("ws-hero") glides and grows into the first
+   gallery image; the rest of the page cross-fades underneath it. */
+::view-transition-group(ws-hero) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+/* Keep both snapshots filling the moving frame — crop, never stretch — and let
+   them cross-fade over the full duration so the change of crop is invisible. */
+::view-transition-old(ws-hero),
+::view-transition-new(ws-hero) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  overflow: hidden;
+  animation-duration: 0.6s;
+  animation-timing-function: ease;
+}
+/* The page underneath: the old page holds still while the new one fades in on top,
+   so there is never a gap or flash between them. */
+::view-transition-old(root) {
+  animation: none;
+}
+::view-transition-new(root) {
+  animation: 0.36s ease both vt-in;
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
   }
 }
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.35s;
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

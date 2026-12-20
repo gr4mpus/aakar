@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Icon from '../Icon';
 import Stamp from '../Workshop/Stamp';
 import { img, srcset, type Workshop } from '../../data/workshops';
+import { HERO_VT } from '../../lib/vt';
 
 // Photo carousel on native scroll-snap; buttons/thumbs just scroll, and the
 // active slide is derived from scroll position so swipes stay in sync.
@@ -59,7 +60,7 @@ export default function Gallery({ w, index }: { w: Workshop; index: number }) {
     <section className="gallery" aria-label={`${w.title} photos`} data-parallax="">
       <div className="gallery__stage">
         <span className="gallery__blob" />
-        <div className="gallery__frame" style={{ viewTransitionName: `ws-${w.slug}` }}>
+        <div className="gallery__frame" style={{ viewTransitionName: HERO_VT }}>
           <ul
             className="gallery__track"
             ref={track}
@@ -104,16 +105,22 @@ export default function Gallery({ w, index }: { w: Workshop; index: number }) {
             <span className="gallery__caption" ref={caption}>
               {w.photos[current].caption}
             </span>
-            <span className="gallery__count">
-              <b>{current + 1}</b>/{n}
-            </span>
+            {n > 1 && (
+              <span className="gallery__count">
+                <b>{current + 1}</b>/{n}
+              </span>
+            )}
           </div>
+          {n > 1 && (
+            <>
           <button className="gallery__nav gallery__nav--prev" type="button" onClick={() => go(current - 1)} aria-label="Previous photo">
-            <Icon name="chev-l" />
-          </button>
-          <button className="gallery__nav gallery__nav--next" type="button" onClick={() => go(current + 1)} aria-label="Next photo">
-            <Icon name="chev-r" />
-          </button>
+              <Icon name="chev-l" />
+            </button>
+            <button className="gallery__nav gallery__nav--next" type="button" onClick={() => go(current + 1)} aria-label="Next photo">
+              <Icon name="chev-r" />
+            </button>
+            </>
+          )}
         </div>
         <Stamp
           id={`pdp-${w.slug}`}
@@ -122,6 +129,7 @@ export default function Gallery({ w, index }: { w: Workshop; index: number }) {
           className="gallery__stamp"
         />
       </div>
+      {n > 1 && (
       <div className="gallery__thumbs" role="tablist" aria-label="Choose photo">
         {w.photos.map((p, i) => (
           <button
@@ -137,6 +145,7 @@ export default function Gallery({ w, index }: { w: Workshop; index: number }) {
           </button>
         ))}
       </div>
+      )}
     </section>
   );
 }

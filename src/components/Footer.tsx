@@ -8,9 +8,11 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="site-footer__inner" data-reveal="">
         {/* The full Studio Akaar logo (official artwork) */}
-        <svg className="site-footer__logo" viewBox="0 0 500 712" width="150" height="214" role="img" aria-label="Studio Akaar — Create. Connect. Express.">
-          <use href="#i-logo" />
-        </svg>
+        <div className="site-footer__logo-card">
+          <svg className="site-footer__logo" viewBox="0 0 500 712" width="140" height="199" role="img" aria-label="Studio Akaar — Create. Connect. Express.">
+            <use href="#i-logo" />
+          </svg>
+        </div>
         <div className="site-footer__links">
           <Link className="pill" to="/#workshops">
             <Icon name="vase" size={16} /> Workshops
@@ -26,6 +28,14 @@ export default function Footer() {
         </div>
         <p className="site-footer__fine" suppressHydrationWarning>
           © {new Date().getFullYear()} Studio Akaar. Handmade with clay, colour & care.
+        </p>
+        <p className="site-footer__credit">
+          Crafted and managed by{' '}
+          <a href="https://rahulprasad.co.in/" target="_blank" rel="noopener">
+            Rahul
+            <Icon name="external" size={13} />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </p>
       </div>
     </footer>

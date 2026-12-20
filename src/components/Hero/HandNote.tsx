@@ -3,10 +3,10 @@ import { noteLines } from './note-glyphs';
 
 // "Shape it. Personalize it. Make it yours." — outlined glyphs (no font
 // download) with a hand-sketched heart. Static: it fades in with the hero copy.
-export default function HandNote() {
+export default function HandNote({ id = 'handnote-t' }: { id?: string }) {
   return (
-    <svg className="handnote" viewBox="0 0 230 150" role="img" aria-labelledby="handnote-t">
-      <title id="handnote-t">Shape it. Personalize it. Make it yours.</title>
+    <svg className="handnote" viewBox="0 0 230 150" role="img" aria-labelledby={id}>
+      <title id={id}>Shape it. Personalize it. Make it yours.</title>
       {noteLines.map((l, i) => (
         <path key={i} className="hn-line" d={l.d} />
       ))}

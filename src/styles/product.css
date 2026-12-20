@@ -480,6 +480,27 @@
   background: var(--olive);
   box-shadow: 0 8px 16px -10px rgb(58 70 36 / 0.9);
 }
+/* Weekly closed day (Mondays): greyed out with a tilted CLOSED stamp. */
+.date-pill.is-off input:disabled + span {
+  text-decoration: none;
+  opacity: 0.45;
+}
+.date-pill__stamp {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  padding: 3px 6px;
+  border: 1.5px solid var(--terracotta);
+  border-radius: 6px;
+  background: rgb(250 243 235 / 0.92);
+  color: var(--terracotta);
+  font: 800 0.56rem/1 var(--sans);
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  pointer-events: none;
+}
 .date-pill input:focus-visible + span,
 .time-pill input:focus-visible + span {
   outline: 2px solid var(--terracotta);

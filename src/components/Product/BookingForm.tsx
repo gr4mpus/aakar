@@ -12,7 +12,8 @@ const toMinutes = (t: string) => {
   return ((Number(m[1]) % 12) + (m[3].toLowerCase() === 'pm' ? 12 : 0)) * 60 + Number(m[2]);
 };
 
-type Day = { iso: string; dow: string; day: number; mon: string; closed: boolean };
+/** `off`: a weekday the studio is closed (shown with a CLOSED stamp). `closed`: not bookable for any reason. */
+type Day = { iso: string; dow: string; day: number; mon: string; closed: boolean; off: boolean };
 
 /** Today + the next days, from the visitor's clock. Today is only bookable
  *  while it still has a slot ahead; earlier slots are closed on today only. */
@@ -31,7 +32,8 @@ function useSchedule(times: string[]) {
         dow: k === 0 ? 'Today' : d.toLocaleDateString('en-IN', { weekday: 'short' }),
         day: d.getDate(),
         mon: d.toLocaleDateString('en-IN', { month: 'short' }),
-        closed: k === 0 && !anyLeftToday,
+        off: (schedule.closedWeekdays as readonly number[]).includes(d.getDay()),
+        closed: (schedule.closedWeekdays as readonly number[]).includes(d.getDay()) || (k === 0 && !anyLeftToday),
       };
     });
     return { days, todayIso: isoOf(now), nowMin };
@@ -79,13 +81,18 @@ const BookingForm = forwardRef<HTMLFormElement, { w: Workshop }>(function Bookin
         </legend>
         <div className="book__dates">
           {days.map((d) => (
-            <label key={d.iso} className="date-pill">
+            <label key={d.iso} className={d.off ? 'date-pill is-off' : 'date-pill'}>
               <input type="radio" name="date" value={d.iso} disabled={d.closed} checked={date === d.iso} onChange={() => setDate(d.iso)} />
               <span>
                 <small>{d.dow}</small>
                 <b>{d.day}</b>
                 <small>{d.mon}</small>
               </span>
+              {d.off && (
+                <em className="date-pill__stamp" aria-label="Closed">
+                  Closed
+                </em>
+              )}
             </label>
           ))}
         </div>

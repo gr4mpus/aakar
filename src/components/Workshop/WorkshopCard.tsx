@@ -26,7 +26,7 @@ export default function WorkshopCard({ w, index, hidden }: Props) {
     >
       <div className="ws-photo" data-parallax="">
         <span className="ws-photo__blob" />
-        <div className="ws-photo__frame" style={{ viewTransitionName: `ws-${w.slug}` }}>
+        <div className="ws-photo__frame">
           <img
             src={card ? `${card}-720.jpg` : img(photo, 720, 540)}
             style={!card && photo.pos ? { objectPosition: photo.pos } : undefined}

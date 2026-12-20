@@ -76,9 +76,19 @@ export default function Hero() {
             open
           </span>
         </h1>
+      </div>
 
+      {/* Divider, note and calls to action. Desktop: right under the title.
+          Phones: a small group pinned to the bottom of the video, so the centre
+          holds only the logo and "Bookings open". */}
+      <div className="hero__dock hero-fade">
         <div className="hero__rule" aria-hidden="true">
           <span />
+        </div>
+
+        {/* Phones only (desktop shows the note beside the logo). */}
+        <div className="hero__note hero__note--m" aria-hidden="true">
+          <HandNote id="handnote-m" />
         </div>
 
         <a className="brush-banner" href="#workshops">

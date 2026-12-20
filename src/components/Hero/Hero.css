@@ -52,8 +52,24 @@
   width: 100%;
 }
 .hero__logo {
-  /* Portrait logo (500 x 712): sized so it is about as tall as before. */
-  width: min(44vw, 220px);
+  /* Portrait logo (500 x 712). Phones: big enough to own the screen, not crowd it. */
+  width: min(34vw, 150px);
+}
+/* Phones: the note under the logo is hidden; a smaller copy sits above the button. */
+.hero__mark .hero__note {
+  display: none;
+}
+.hero__note.hero__note--m {
+  width: min(44vw, 170px);
+  margin: 4px auto -6px;
+}
+@media (min-width: 760px) {
+  .hero__mark .hero__note {
+    display: block;
+  }
+  .hero__note.hero__note--m {
+    display: none;
+  }
 }
 .hero__note {
   --terracotta: #f3c9ad; /* soft peach reads on the video */
@@ -86,10 +102,51 @@
   text-shadow: 0 2px 30px rgb(0 0 0 / 0.25);
 }
 /* One calm entrance for all the copy, overlapping the end of the logo. */
-.hero__copy {
+.hero__copy,
+.hero__dock {
   display: grid;
   justify-items: center;
   width: 100%;
+}
+/* Phones: logo + "Bookings open" own the centre; the rest sits small at the bottom. */
+@media (max-width: 759px) {
+  .hero {
+    padding-bottom: 226px; /* room for the bottom group, so the centre stays centred */
+  }
+  .hero__dock {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 70px; /* just above the "Scroll" cue */
+    padding: 0 var(--gutter);
+  }
+  .hero__dock .hero__rule {
+    display: none;
+  }
+  .hero__note.hero__note--m {
+    width: 118px;
+    margin: 0 auto -4px;
+  }
+  .hero__dock .brush-banner {
+    margin-top: 6px;
+    padding: 11px 24px;
+  }
+  .hero__dock .brush-banner__text {
+    font-size: 0.86rem;
+  }
+  .hero__dock .brush-banner__text .icon {
+    width: 15px;
+    height: 15px;
+  }
+  .hero__dock .hero__slot {
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 0.8rem;
+  }
+  .hero__dock .hero__slot .icon {
+    width: 17px;
+    height: 17px;
+  }
 }
 .hero-fade {
   animation: hero-copy 0.9s ease-out 0.9s both;

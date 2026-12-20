@@ -300,9 +300,7 @@ export const workshops: Workshop[] = [
     stamp: 'BOTANICAL • RESIN • JEWELLERY • ',
     tags: ['Pressed dried flowers', 'Pendants & earrings', 'Gold foil & pigments'],
     photos: [
-      { id: '1535632066927-ab7c9ab60908', caption: 'Curating pressed botanicals & foils' },
-      { id: '1515562141207-7a88fb7ce338', caption: 'Pouring & curing botanical resin' },
-      { id: '1544717305-2782549b5136', caption: 'Attaching chains & earring hooks' },
+      { local: 'resin', caption: 'Pressed daisy jhumkas, set in resin', card: 'resin-card' },
     ],
   },
 ];
