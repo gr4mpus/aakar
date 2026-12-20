@@ -80,7 +80,7 @@ function cardCopy(frameEl: HTMLElement) {
  *  slides a <video> parked on `time` (falls back to the poster if slow). */
 async function galleryCopy(slide: HTMLElement, time: number | null, maxWait: number) {
   const vid = slide.querySelector<HTMLVideoElement>('video');
-  const base = { position: 'absolute', opacity: '0', objectFit: 'fill', maxWidth: 'none', maxHeight: 'none', willChange: 'left, top, width, height, filter' };
+  const base = { position: 'absolute', opacity: '0', objectFit: 'fill', maxWidth: 'none', maxHeight: 'none' };
   if (vid) {
     const v = document.createElement('video');
     v.muted = true;
@@ -147,6 +147,11 @@ export async function flipToWorkshop(cardFrame: HTMLElement, go: () => void) {
     pointerEvents: 'none',
     background: 'var(--sand, #efe2d3)',
     willChange: 'transform, left, top, width, height, border-radius',
+    // iOS Safari loses the rounded clip (or drops the picture entirely) on moving
+    // children of a transformed overflow:hidden box unless it gets its own mask.
+    isolation: 'isolate',
+    webkitMaskImage: '-webkit-radial-gradient(white, black)',
+    maskImage: 'radial-gradient(white, black)',
   });
   fly.append(copy.el);
   document.body.append(veil, fly);
