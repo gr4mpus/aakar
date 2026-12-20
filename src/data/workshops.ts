@@ -14,6 +14,10 @@ export interface Photo {
   local?: string;
   /** Optional landscape crop for the home-page card: "<name>" → <name>-720/1200.jpg */
   card?: string;
+  /** Looping clip for the home-page card: "<name>" → <name>.mp4, with the card image as its poster. */
+  cardVideo?: string;
+  /** Short looping clip for the workshop gallery: "<name>" → <name>.mp4 (the photo files are its poster). */
+  video?: string;
   caption: string;
   /** CSS object-position, to frame a detail of the image. */
   pos?: string;
@@ -128,6 +132,28 @@ export const workshops: Workshop[] = [
 
   },
   {
+    slug: 'texture-painting',
+    title: 'Texture Painting',
+    summary: 'Sculpt raised, tactile art on canvas with texture paste and a palette knife.',
+    lead: 'Build up rich, touchable layers with texture paste and palette knives, then bring them alive with colour—your own 10×12 inch textured canvas to take home.',
+    category: 'painting',
+    accent: 'ochre',
+    mrp: 1200,
+    price: 999,
+    stock: 4,
+    times: ['11:00 am', '1:00 pm', '3:00 pm', '5:00 pm'],
+    duration: '2 Hours session',
+    audience: 'Age 10+ & Adults Beginner Friendly',
+    stamp: 'TEXTURE • PALETTE KNIFE • ',
+    tags: ['10×12 inch canvas', 'Texture paste & knives', 'Raised 3D finish'],
+    takeHome: ['Your textured canvas, size 10×12 inch'],
+    photos: [
+      { local: 'texture', caption: 'Raised sunflowers, made in one session', card: 'texture-card' },
+      { local: 'texture-2', caption: 'Sunflowers with sculpted petals', pos: '50% 100%' },
+      { local: 'texture-3', caption: 'Lotus jharokha with mirror mosaic', pos: '50% 100%' },
+      { local: 'texture-4', caption: 'Thick palette-knife blooms' },
+    ],
+  },  {
     slug: 'clay-fridge-magnets',
     title: 'Mini Fridge Magnets',
     summary: 'Create your own adorable handmade clay fridge magnets.',
@@ -142,10 +168,12 @@ export const workshops: Workshop[] = [
     stamp: 'HANDMADE • MINIATURE • CLAY • ',
     tags: ['Miniature sculpting', 'Vibrant painting', 'Set of custom magnets'],
     photos: [
-      { id: '1544717305-2782549b5136', caption: 'Hand-sculpting miniature forms' },
-      { id: '1565193566173-7a0ee3dbe261', caption: 'Detailing & surface texturing' },
-      { id: '1513364776144-60967b0f800f', caption: 'Painting & protective varnish' },
+      { local: 'magnets', caption: 'Watermelon chopping-board magnet', card: 'magnets-card' },
+      { local: 'magnets-2', caption: 'A bowl of noodles, chopsticks and all' },
+      { local: 'magnets-3', caption: 'Dosa on a banana leaf with chutneys' },
+      { local: 'magnets-4', caption: 'Tacos on a tiny serving tray' },
     ],
+
   },
   {
     slug: 'led-moon-lamp',
@@ -162,10 +190,12 @@ export const workshops: Workshop[] = [
     stamp: 'GLOWING • CRATER • MOON LAMP • ',
     tags: ['Crater texture paste', 'Warm LED globe', 'Magical room decor'],
     photos: [
-      { id: '1532693322450-2cb5c511067d', caption: 'Sculpting lunar craters & ridges' },
-      { id: '1460661419201-fd4cecdf8a8b', caption: 'Sponge shading & metallic wash' },
-      { id: '1513364776144-60967b0f800f', caption: 'Testing warm & cool glow modes' },
+      { local: 'moon', caption: 'A glowing crater moon, made by hand', card: 'moon-card' },
+      { local: 'moon-2', caption: 'Crescent moon with the little prince' },
+      { local: 'moon-3', video: 'moon-3', caption: 'Lit up and ready to take home' },
+      { local: 'moon-4', caption: 'Two moons, two makers' },
     ],
+
   },
   {
     slug: 'clay-art-on-ceramic-mug',
@@ -182,10 +212,12 @@ export const workshops: Workshop[] = [
     stamp: 'CERAMIC MUG • 3D CLAY RELIEF • ',
     tags: ['3D mug appliqué', 'Custom handle & motif', 'Personalized keepsake'],
     photos: [
-      { id: '1514228742587-6b1558fcca3d', caption: 'Designing 3D clay mug motifs' },
-      { id: '1565193566173-7a0ee3dbe261', caption: 'Bonding & sculpting relief details' },
-      { id: '1578749556568-bc2c40e68b61', caption: 'Hand-painting & sealing' },
+      { local: 'mug', video: 'mug', caption: 'Painting raised clay flowers on a mug', card: 'mug-card', cardVideo: 'mug-card' },
+      { local: 'mug-2', caption: 'Three friends, three personal mugs' },
+      { local: 'mug-3', video: 'mug-3', caption: 'Pressing clay petals onto the mug' },
+      { local: 'mug-4', caption: 'Proud of her finished mug' },
     ],
+
   },
   {
     slug: 'starry-night-on-canvas',
@@ -205,27 +237,6 @@ export const workshops: Workshop[] = [
       { wiki: STARRY, caption: 'The Starry Night — Vincent van Gogh, 1889', pos: '50% 50%' },
       { wiki: STARRY, caption: 'Up close: the swirling sky & crescent moon', pos: '88% 18%' },
       { wiki: STARRY, caption: 'The cypress & sleeping village', pos: '12% 70%' },
-      { id: '1460661419201-fd4cecdf8a8b', caption: 'Your guided easel setup' },
-    ],
-  },  {
-    slug: 'texture-painting',
-    title: 'Texture Painting',
-    summary: 'Sculpt raised, tactile art on canvas with texture paste and a palette knife.',
-    lead: 'Build up rich, touchable layers with texture paste and palette knives, then bring them alive with colour—your own 10×12 inch textured canvas to take home.',
-    category: 'painting',
-    accent: 'ochre',
-    mrp: 1200,
-    price: 999,
-    stock: 4,
-    times: ['11:00 am', '1:00 pm', '3:00 pm', '5:00 pm'],
-    duration: '2 Hours session',
-    audience: 'Age 10+ & Adults Beginner Friendly',
-    stamp: 'TEXTURE • PALETTE KNIFE • ',
-    tags: ['10×12 inch canvas', 'Texture paste & knives', 'Raised 3D finish'],
-    takeHome: ['Your textured canvas, size 10×12 inch'],
-    photos: [
-      { id: '1541961017774-22349e4a1262', caption: 'Layering texture paste with a palette knife' },
-      { id: '1513364776144-60967b0f800f', caption: 'Adding colour to the raised layers' },
       { id: '1460661419201-fd4cecdf8a8b', caption: 'Your guided easel setup' },
     ],
   },

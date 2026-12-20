@@ -31,6 +31,17 @@ export default function Gallery({ w, index }: { w: Workshop; index: number }) {
     };
   }, [n]);
 
+  // Video slides play only while they are the slide on screen.
+  useEffect(() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.current!.querySelectorAll<HTMLVideoElement>('video').forEach((v) => {
+      const li = v.closest('li')!;
+      const mine = [...li.parentElement!.children].indexOf(li) === current;
+      if (mine && !reduce) v.play().catch(() => {});
+      else v.pause();
+    });
+  }, [current]);
+
   // Caption swap animation.
   const firstRun = useRef(true);
   useEffect(() => {
@@ -61,6 +72,18 @@ export default function Gallery({ w, index }: { w: Workshop; index: number }) {
           >
             {w.photos.map((p, i) => (
               <li key={i} className="gallery__slide">
+                {p.video ? (
+                  <video
+                    className="gallery__video"
+                    src={`/media/workshops/${p.video}.mp4`}
+                    poster={img(p, 900, 1100)}
+                    muted
+                    loop
+                    playsInline
+                    preload="none"
+                    aria-label={`${w.title}: ${p.caption}`}
+                  />
+                ) : (
                 <img
                   src={img(p, 900, 1100)}
                   style={p.pos ? { objectPosition: p.pos } : undefined}
@@ -73,6 +96,7 @@ export default function Gallery({ w, index }: { w: Workshop; index: number }) {
                   fetchPriority={i === 0 ? 'high' : undefined}
                   decoding="async"
                 />
+                )}
               </li>
             ))}
           </ul>

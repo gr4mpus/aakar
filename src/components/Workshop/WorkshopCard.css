@@ -15,7 +15,8 @@
   .ws-card:hover {
     box-shadow: 0 26px 50px -30px rgb(28 27 25 / 0.55);
   }
-  .ws-card:hover .ws-photo__frame img {
+  .ws-card:hover .ws-photo__frame img,
+  .ws-card:hover .ws-photo__video {
     scale: 1.06;
   }
   .ws-card:hover .ws-cta {
@@ -60,7 +61,8 @@
   isolation: isolate;
   -webkit-mask-image: -webkit-radial-gradient(white, black);
 }
-.ws-photo__frame img {
+.ws-photo__frame img,
+.ws-photo__video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -69,6 +71,18 @@
   /* Own GPU layer: the parallax just slides it, so it stays sharp mid-scroll. */
   will-change: transform;
   backface-visibility: hidden;
+}
+/* Card clip: sits exactly over the poster image and fades in once playing. */
+.ws-photo__video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition:
+    opacity 0.6s var(--ease-out),
+    scale 0.8s var(--ease-out);
+}
+.ws-photo__video.is-playing {
+  opacity: 1;
 }
 .shape-0 { --shape: 46% 54% 40% 60% / 55% 45% 55% 45%; --shape-alt: 58% 42% 52% 48% / 44% 58% 42% 56%; }
 .shape-1 { --shape: 38% 62% 56% 44% / 48% 40% 60% 52%; --shape-alt: 50% 50% 40% 60% / 60% 46% 54% 40%; }

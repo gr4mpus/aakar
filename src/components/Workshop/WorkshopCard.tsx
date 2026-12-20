@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import './WorkshopCard.css';
 import Stamp from './Stamp';
+import CardVideo from './CardVideo';
 import Icon from '../Icon';
 import { categories, img, srcset, inr, type Workshop } from '../../data/workshops';
 import { useViewTransitionClick } from '../../lib/vt';
@@ -37,6 +38,7 @@ export default function WorkshopCard({ w, index, hidden }: Props) {
             loading={index < 1 ? 'eager' : 'lazy'}
             decoding="async"
           />
+          {photo.cardVideo && <CardVideo src={`/media/workshops/${photo.cardVideo}.mp4`} />}
         </div>
         <Stamp id={w.slug} text={w.stamp} center={num} className="ws-photo__stamp" />
       </div>

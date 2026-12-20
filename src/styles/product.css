@@ -119,7 +119,8 @@
   scroll-snap-align: center;
   scroll-snap-stop: always;
 }
-.gallery__slide img {
+.gallery__slide img,
+.gallery__slide video {
   width: 100%;
   height: 100%;
   object-fit: cover;
