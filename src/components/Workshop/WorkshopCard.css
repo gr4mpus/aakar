@@ -66,6 +66,9 @@
   object-fit: cover;
   transform: scale(1.14) translateY(calc(var(--py, 0) * -6%));
   transition: scale 0.8s var(--ease-out);
+  /* Own GPU layer: the parallax just slides it, so it stays sharp mid-scroll. */
+  will-change: transform;
+  backface-visibility: hidden;
 }
 .shape-0 { --shape: 46% 54% 40% 60% / 55% 45% 55% 45%; --shape-alt: 58% 42% 52% 48% / 44% 58% 42% 56%; }
 .shape-1 { --shape: 38% 62% 56% 44% / 48% 40% 60% 52%; --shape-alt: 50% 50% 40% 60% / 60% 46% 54% 40%; }

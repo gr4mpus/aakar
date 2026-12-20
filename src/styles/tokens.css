@@ -234,7 +234,8 @@ button {
 /* ---------- Scroll reveal primitives ---------- */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(26px) rotate(0.8deg);
+  /* Slide only — no rotation: tilted text renders soft (blurry) while it animates. */
+  transform: translateY(26px);
   transition:
     opacity 0.8s var(--ease-out) calc(var(--d, 0) * 1ms),
     transform 0.9s var(--ease-out) calc(var(--d, 0) * 1ms);

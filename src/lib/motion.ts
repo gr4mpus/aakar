@@ -35,6 +35,17 @@ export function startMotion() {
   });
   if (!reduce) document.querySelectorAll<HTMLElement>('[data-parallax]').forEach((el) => tracker.observe(el));
 
+  // Last value written per element/property: unchanged values are skipped,
+  // so a still page costs nothing and a scrolling one only restyles what moved.
+  const last = new WeakMap<Element, Record<string, string>>();
+  const write = (el: HTMLElement | SVGElement, prop: string, value: string) => {
+    let m = last.get(el);
+    if (!m) last.set(el, (m = {}));
+    if (m[prop] === value) return;
+    m[prop] = value;
+    el.style.setProperty(prop, value);
+  };
+
   let raf = 0;
   function frame() {
     raf = 0;
@@ -46,11 +57,11 @@ export function startMotion() {
     const rects = [...visible].map((el) => [el, el.getBoundingClientRect()] as const);
 
     const p = max > 0 ? Math.min(1, Math.max(0, y / max)).toFixed(4) : '0';
-    for (const el of progressEls) el.style.setProperty('--p', p);
+    for (const el of progressEls) write(el, '--p', p);
     // Header stays transparent while it floats over the video hero.
     header?.classList.toggle('is-over', !!hero && y < heroH - 70);
-    if (hero && !reduce && fine) hero.style.setProperty('--lift', Math.min(1, y / heroH).toFixed(3));
-    for (const [el, r] of rects) el.style.setProperty('--py', ((r.top + r.height / 2 - vh / 2) / vh).toFixed(3));
+    if (hero && !reduce && fine) write(hero, '--lift', Math.min(1, y / heroH).toFixed(3));
+    for (const [el, r] of rects) write(el, '--py', ((r.top + r.height / 2 - vh / 2) / vh).toFixed(3));
   }
   const queue = () => {
     raf ||= requestAnimationFrame(frame);

@@ -62,7 +62,7 @@ export function headFor(pathname: string): Head {
           url: site.url,
           logo: `${site.url}/favicon.svg`,
           description: homeDescription,
-          priceRange: '₹750–₹1300',
+          priceRange: '₹699–₹1249',
           currenciesAccepted: 'INR',
           ...(site.instagram ? { sameAs: [site.instagram] } : {}),
         },
