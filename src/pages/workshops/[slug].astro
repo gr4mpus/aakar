@@ -17,15 +17,7 @@ const { w, index } = Astro.props;
 const { code, percent, minSubtotal } = site.coupon;
 const off = Math.round((1 - w.price / w.mrp) * 100);
 
-const dates = schedule.dates.map((iso) => {
-  const d = new Date(`${iso}T00:00:00`);
-  return {
-    iso,
-    dow: d.toLocaleDateString('en-IN', { weekday: 'short' }),
-    day: d.getDate(),
-    mon: d.toLocaleDateString('en-IN', { month: 'short' }),
-  };
-});
+const times = w.times ?? schedule.times;
 
 const story = [
   { key: 'do', title: 'What you’ll do', icon: 'vase', items: w.whatYoullDo ?? w.tags },
@@ -134,7 +126,6 @@ const jsonLd = [
       <section class="info" aria-labelledby="pdp-title">
         <div class="info__meta">
           <span class="ws-cat">{categories[w.category]} workshop</span>
-          <span class="info__stock"><span class="dot"></span>{w.stock} spots left</span>
         </div>
         <h1 id="pdp-title" class="info__title">{w.title}</h1>
         <svg class="brushline" data-parallax viewBox="0 0 280 10" preserveAspectRatio="none" aria-hidden="true">
@@ -167,30 +158,18 @@ const jsonLd = [
           <li><Icon name="jar" size={18} /> All materials included</li>
         </ul>
 
-        <form class="book" id="book" data-book data-slug={w.slug} data-title={w.title} data-price={w.price} data-stock={w.stock} data-photo={img(w.photos[0], 160, 160)}>
+        <form class="book" id="book" data-book data-slug={w.slug} data-title={w.title} data-price={w.price} data-days={schedule.days} data-max={schedule.maxQty} data-photo={img(w.photos[0], 160, 160)}>
           <fieldset class="book__set">
             <legend><span>Select date</span><output data-date-out></output></legend>
-            <div class="book__dates">
-              {
-                dates.map((d, i) => (
-                  <label class="date-pill">
-                    <input type="radio" name="date" value={d.iso} checked={i === 0} />
-                    <span>
-                      <small>{d.dow}</small>
-                      <b>{d.day}</b>
-                      <small>{d.mon}</small>
-                    </span>
-                  </label>
-                ))
-              }
-            </div>
+            <!-- Filled in the browser: today + the next days (see product.ts). -->
+            <div class="book__dates" data-dates></div>
           </fieldset>
 
           <fieldset class="book__set">
             <legend><span>Select time</span><output data-time-out></output></legend>
             <div class="book__times">
               {
-                schedule.times.map((t, i) => (
+                times.map((t, i) => (
                   <label class="time-pill">
                     <input type="radio" name="time" value={t} checked={i === 0} />
                     <span>{t}</span>
@@ -206,12 +185,14 @@ const jsonLd = [
               <output data-qty-out aria-live="polite">1</output>
               <button type="button" data-qty="1" aria-label="More participants"><Icon name="plus" size={18} /></button>
             </div>
-            <span class="book__stock">{w.stock} in stock</span>
             <span class="book__sub"><small>Subtotal</small><b data-subtotal>{inr(w.price)}</b></span>
           </div>
 
           <div class="book__ctas">
-            <button class="btn" type="submit"><Icon name="bag" /> Add to cart</button>
+            <span class="soon">
+              <button class="btn" type="submit" disabled aria-describedby="soon-tag"><Icon name="bag" /> Add to cart</button>
+              <span class="soon__tag" id="soon-tag">Coming soon</span>
+            </span>
             <a class="btn btn--ghost" data-wa href={waLink(`Hi Studio Akaar! I’d like to book ${w.title}.`)} target="_blank" rel="noopener">
               <Icon name="whatsapp" /> Chat on WhatsApp
             </a>

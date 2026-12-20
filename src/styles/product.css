@@ -551,6 +551,31 @@
 .book__sub b {
   font: 600 1.6rem/1 var(--serif);
 }
+.soon {
+  position: relative;
+  display: grid;
+}
+.soon .btn:disabled {
+  opacity: 0.55;
+  filter: grayscale(0.4);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.soon__tag {
+  position: absolute;
+  top: -10px;
+  right: -6px;
+  padding: 5px 10px;
+  border: 1.5px dashed var(--terracotta);
+  border-radius: 999px;
+  background: var(--cream, #faf3ea);
+  color: var(--terracotta);
+  font: 800 0.62rem/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(6deg);
+  pointer-events: none;
+}
 .book__ctas {
   display: grid;
   gap: 10px;

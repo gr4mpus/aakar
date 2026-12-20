@@ -4,17 +4,17 @@ export const site = {
   tagline: 'Create · Connect · Express',
   url: 'https://aakar.rahulprasad.co.in',
   /** International format without "+" or spaces, e.g. "919876543210". Empty = WhatsApp lets the user pick a chat. */
-  whatsapp: '', // TODO: studio WhatsApp number
+  whatsapp: '918796772606',
   instagram: '', // TODO: e.g. "https://www.instagram.com/studioakaar"
   coupon: { code: 'FLAT10', percent: 10, minSubtotal: 1500 },
 } as const;
 
 export const schedule = {
-  dates: [
-    '2026-10-14', '2026-10-15', '2026-10-16', '2026-10-17', '2026-10-18',
-    '2026-10-21', '2026-10-22', '2026-10-23', '2026-10-24', '2026-10-25',
-  ],
+  /** How many upcoming days (starting today) are bookable. Dates are generated in the browser. */
+  days: 10,
   times: ['11:30 am', '1:00 pm', '3:00 pm', '4:30 pm', '6:15 pm'],
+  /** Most participants per booking request. */
+  maxQty: 10,
 };
 
 export const refundPolicy = {

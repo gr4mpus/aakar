@@ -10,6 +10,10 @@ export interface Photo {
   id?: string;
   /** Wikimedia Commons file path, e.g. "e/ea/Name.jpg" (public-domain artworks). */
   wiki?: string;
+  /** Self-hosted photo in public/media/workshops: "<name>" → <name>-540/720/1080.jpg */
+  local?: string;
+  /** Optional landscape crop for the home-page card: "<name>" → <name>-720/1200.jpg */
+  card?: string;
   caption: string;
   /** CSS object-position, to frame a detail of the image. */
   pos?: string;
@@ -25,6 +29,8 @@ export interface Workshop {
   mrp: number;
   price: number;
   stock: number;
+  /** Overrides the studio-wide slot times. */
+  times?: string[];
   duration: string;
   audience: string;
   stamp: string;
@@ -63,15 +69,16 @@ export const workshops: Workshop[] = [
     mrp: 1000,
     price: 800,
     stock: 2,
+    times: ['11:30 am', '1:00 pm', '3:00 pm', '4:30 pm', '6:00 pm'],
     duration: '75 Minutes session',
     audience: 'Age 12+ Beginner Friendly',
     stamp: 'WHEEL • THROWING • CERAMIC • ',
     tags: ['Potter’s wheel', 'Centering & pulling', '2 ceramic pieces'],
     photos: [
-      { id: '1565193566173-7a0ee3dbe261', caption: 'Centering & shaping on the wheel' },
-      { id: '1578749556568-bc2c40e68b61', caption: 'Pulling walls & forming bowls' },
-      { id: '1610701596007-11502861dcfa', caption: 'Surface detailing & finishing' },
-      { id: '1514228742587-6b1558fcca3d', caption: 'Your handcrafted take-home vessels' },
+      { local: 'wheel-pottery', caption: 'Centering & shaping on the wheel', card: 'wheel-pottery-card' },
+      { local: 'wheel-pottery-2', caption: 'Clay hands, happy faces' },
+      { local: 'wheel-pottery-3', caption: 'Your creations, ready to take home' },
+      { local: 'wheel-pottery-4', caption: 'Smiles, vases & bowls from one session' },
     ],
     whatYoullDo: ['Learn wheel throwing basics', 'Create 2 unique pottery pieces', 'Explore simple bowls and free-form designs'],
     included: ['Pottery wheel access', 'Premium white stoneware clay', 'Tools and apron', 'Step-by-step guidance', 'Beginner-friendly setup'],
@@ -267,12 +274,17 @@ const WIKI_WIDTHS = [500, 960, 1280];
 const wikiWidth = (w: number) => WIKI_WIDTHS.find((x) => x >= w) ?? 1280;
 
 /** Responsive image URL: Unsplash (cropped, WebP/AVIF) or a Wikimedia thumbnail. */
+const LOCAL_WIDTHS = [540, 720, 1080];
+const localWidth = (w: number) => LOCAL_WIDTHS.find((x) => x >= w) ?? 1080;
+
 export const img = (p: Photo, w: number, h?: number) =>
-  p.wiki
+  p.local
+    ? `/media/workshops/${p.local}-${localWidth(w)}.jpg`
+    : p.wiki
     ? `https://upload.wikimedia.org/wikipedia/commons/thumb/${p.wiki}/${wikiWidth(w)}px-${p.wiki.split('/').pop()}`
     : `https://images.unsplash.com/photo-${p.id}?auto=format&fit=crop&q=60&w=${w}${h ? `&h=${h}` : ''}`;
 
 export const srcset = (p: Photo, ratio: number, widths = [360, 540, 720, 960]) =>
-  (p.wiki ? WIKI_WIDTHS : widths).map((w) => `${img(p, w, Math.round(w * ratio))} ${w}w`).join(', ');
+  (p.local ? LOCAL_WIDTHS : p.wiki ? WIKI_WIDTHS : widths).map((w) => `${img(p, w, Math.round(w * ratio))} ${w}w`).join(', ');
 
 export const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;

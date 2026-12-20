@@ -22,9 +22,9 @@ const photo = w.photos[0];
     <span class="ws-photo__blob"></span>
     <div class="ws-photo__frame" style={`view-transition-name: ws-${w.slug}`}>
       <img
-        src={img(photo, 720, 540)}
-        style={photo.pos && `object-position:${photo.pos}`}
-        srcset={srcset(photo, 0.75)}
+        src={photo.card ? `/media/workshops/${photo.card}-720.jpg` : img(photo, 720, 540)}
+        style={!photo.card && photo.pos && `object-position:${photo.pos}`}
+        srcset={photo.card ? `/media/workshops/${photo.card}-720.jpg 720w, /media/workshops/${photo.card}-1080.jpg 1080w` : srcset(photo, 0.75)}
         sizes="(min-width: 900px) 520px, 92vw"
         width="720"
         height="540"
@@ -34,7 +34,6 @@ const photo = w.photos[0];
       />
     </div>
     <Stamp id={w.slug} text={w.stamp} center={num} class="ws-photo__stamp" />
-    <span class="ws-photo__stock">{w.stock} in stock</span>
   </div>
 
   <div class="ws-body">
