@@ -5,8 +5,8 @@ export const site = {
   url: 'https://aakar.rahulprasad.co.in',
   /** International format without "+" or spaces, e.g. "919876543210". Empty = WhatsApp lets the user pick a chat. */
   whatsapp: '918796772606',
-  instagram: '', // TODO: e.g. "https://www.instagram.com/studioakaar"
-  coupon: { code: 'FLAT10', percent: 10, minSubtotal: 1500 },
+  instagram: 'https://www.instagram.com/studioakaar.co/',
+  coupon: { code: 'FLAT5', percent: 5, minSubtotal: 1400 },
 } as const;
 
 export const schedule = {

@@ -35,7 +35,7 @@ const dialog = $<HTMLDialogElement>('[data-cart]')!;
 export function totals() {
   const sub = state.items.reduce((s, i) => s + i.price * i.qty, 0);
   const eligible = sub > minSubtotal;
-  // FLAT10 unlocks automatically once the subtotal crosses the threshold.
+  // The coupon unlocks automatically once the subtotal crosses the threshold.
   const disc = eligible ? (sub * percent) / 100 : 0;
   return { sub, disc, total: sub - disc, eligible };
 }

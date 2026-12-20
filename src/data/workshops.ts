@@ -70,8 +70,8 @@ export const workshops: Workshop[] = [
     price: 800,
     stock: 2,
     times: ['11:30 am', '1:00 pm', '3:00 pm', '4:30 pm', '6:00 pm'],
-    duration: '75 Minutes session',
-    audience: 'Age 12+ Beginner Friendly',
+    duration: '75-90 Minutes session',
+    audience: 'Age 3+ Beginner Friendly',
     stamp: 'WHEEL • THROWING • CERAMIC • ',
     tags: ['Potter’s wheel', 'Centering & pulling', '2 ceramic pieces'],
     photos: [
