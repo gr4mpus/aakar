@@ -6,11 +6,11 @@ import Icon from '../Icon.astro';
 // Placeholder footage (Pexels, free licence) — swap for the studio's own clip.
 // Ideal final file: 6–10 s seamless loop, 720p, ~1–2 MB, self-hosted.
 const VIDEO = {
-  poster: 'https://images.pexels.com/videos/12690263/pexels-photo-12690263.jpeg?auto=compress&cs=tinysrgb',
+  poster: '/media/desktop-hero-poster.jpg',
   // Phones (<760px): studio's own portrait poster + video.
   mobilePoster: '/media/mobile-hero-poster.jpg',
   mobile: '/media/mobile-hero-background.mp4',
-  desktop: 'https://videos.pexels.com/video-files/12690263/12690263-sd_960_540_24fps.mp4',
+  desktop: '/media/desktop-hero-background.mp4',
 };
 ---
 
@@ -21,9 +21,7 @@ const VIDEO = {
       <source media="(max-width: 759px)" srcset={VIDEO.mobilePoster} />
       <img
         class="hero__poster"
-        src={`${VIDEO.poster}&w=960`}
-        srcset={`${VIDEO.poster}&w=640 640w, ${VIDEO.poster}&w=960 960w, ${VIDEO.poster}&w=1600 1600w`}
-        sizes="100vw"
+        src={VIDEO.poster}
         alt=""
         fetchpriority="high"
         decoding="async"
