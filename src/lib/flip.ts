@@ -1,17 +1,19 @@
 // Phone card → workshop-page morph.
 //
-//   1. lift  — a copy of the tapped card's picture (or its current video frame)
-//              rises and grows slightly in place; a cream veil hides the page.
+// Every moving picture is its own fixed-position layer, sized to the whole photo
+// and cut down to the frame with clip-path (no clipping parent: Chrome and iOS
+// Safari both mis-paint moving children of a clipped, resizing box).
+//
+//   1. lift  — the tapped card's picture (or its current video frame) grows a
+//              little in place; a cream veil hides the page.
 //   2. load  — the workshop page renders underneath, scrolled to the top.
-//   3. align — the gallery's first image (or its video, jumped to the very same
-//              moment as the card's video) is laid over the copy so that every
-//              detail sits on the same spot: the card and gallery are crops of
-//              the same photo, and `data-align` says exactly how they relate.
-//              The two then cross-fade in place — nothing moves, nothing shifts.
-//   4. grow  — the frame expands and glides to the carousel's position and size,
-//              and the picture inside settles into the carousel's own framing.
-//   5. land  — the real carousel is revealed under it (videos continue from the
-//              same frame) and the copy dissolves.
+//   3. align — the gallery's first photo (or its video, parked on the same
+//              moment) is laid exactly over the card picture — the card is a crop
+//              of the same photo and `data-align` says where — and fades in.
+//              Nothing moves.
+//   4. grow  — the frame glides to the carousel's position, size and shape while
+//              the photo settles into the carousel's own framing.
+//   5. land  — the real carousel is revealed under it and the layer dissolves.
 
 const EASE_LIFT = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
 const EASE_FLY = 'cubic-bezier(0.65, 0, 0.25, 1)';
@@ -29,7 +31,36 @@ const LOOKS: Record<string, string> = {
 type Box = { x: number; y: number; w: number; h: number };
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const frame = () => new Promise((r) => requestAnimationFrame(() => r(null)));
-const px = (b: Box) => ({ left: `${b.x}px`, top: `${b.y}px`, width: `${b.w}px`, height: `${b.h}px` });
+const toBox = (r: DOMRect): Box => ({ x: r.left, y: r.top, w: r.width, h: r.height });
+const grow = (b: Box, f: Box, k: number): Box => {
+  const cx = f.x + f.w / 2;
+  const cy = f.y + f.h / 2;
+  return { x: cx + (b.x - cx) * k, y: cy + (b.y - cy) * k, w: b.w * k, h: b.h * k };
+};
+
+/** Corner radii of an element as px, "a b c d / e f g h". */
+function radii(el: Element, w: number, h: number, k = 1) {
+  const cs = getComputedStyle(el);
+  const corners = [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius];
+  const v = (s: string, size: number) => (s.endsWith('%') ? (parseFloat(s) / 100) * size : parseFloat(s) || 0) * k;
+  const xs: number[] = [];
+  const ys: number[] = [];
+  for (const c of corners) {
+    const [a, b = a] = c.split(' ');
+    xs.push(v(a, w));
+    ys.push(v(b, h));
+  }
+  return `${xs.map((n) => `${n.toFixed(2)}px`).join(' ')} / ${ys.map((n) => `${n.toFixed(2)}px`).join(' ')}`;
+}
+
+/** Keyframe for a layer drawn at `box`, cut to frame `f` with corner radii `r`. */
+const kf = (box: Box, f: Box, r: string) => ({
+  left: `${box.x}px`,
+  top: `${box.y}px`,
+  width: `${box.w}px`,
+  height: `${box.h}px`,
+  clipPath: `inset(${f.y - box.y}px ${box.x + box.w - f.x - f.w}px ${box.y + box.h - f.y - f.h}px ${f.x - box.x}px round ${r})`,
+});
 
 /** Where an object-fit: cover element actually draws its picture, in viewport px. */
 function contentBox(el: Element, nw: number, nh: number): Box {
@@ -43,15 +74,26 @@ function contentBox(el: Element, nw: number, nh: number): Box {
   return { x: r.left + (r.width - w) * (ox ?? 0.5), y: r.top + (r.height - h) * (oy ?? 0.5), w, h };
 }
 
-/** Still copy of what the card shows (video frame or photo), filling the frame like the original. */
+function layer(el: HTMLElement, z: number) {
+  Object.assign(el.style, {
+    position: 'fixed',
+    zIndex: String(z),
+    margin: '0',
+    maxWidth: 'none',
+    maxHeight: 'none',
+    objectFit: 'fill',
+    pointerEvents: 'none',
+  });
+  return el;
+}
+
+/** Still copy of what the card shows (current video frame or photo). */
 function cardCopy(frameEl: HTMLElement) {
   const video = frameEl.querySelector<HTMLVideoElement>('video.is-playing');
   const img = frameEl.querySelector<HTMLImageElement>('img')!;
   const live = video && video.readyState >= 2 ? video : null;
-  const source: HTMLElement = live ?? img;
   const nw = live ? live.videoWidth : img.naturalWidth;
   const nh = live ? live.videoHeight : img.naturalHeight;
-  const cs = getComputedStyle(source);
   let el: HTMLElement;
   if (live) {
     const c = document.createElement('canvas');
@@ -64,23 +106,14 @@ function cardCopy(frameEl: HTMLElement) {
     copy.src = img.currentSrc || img.src;
     el = copy;
   }
-  Object.assign(el.style, {
-    position: 'absolute',
-    inset: '0',
-    width: '100%',
-    height: '100%',
-    objectFit: 'cover',
-    objectPosition: cs.objectPosition,
-    transform: cs.transform === 'none' ? '' : cs.transform,
-  });
-  return { el, content: contentBox(source, nw, nh), time: live ? live.currentTime : null };
+  // Measured on screen, so the card's zoom/parallax transform is included.
+  return { el: layer(el, 92), content: contentBox(live ?? img, nw, nh), time: live ? live.currentTime : null };
 }
 
-/** The gallery's first picture as a free-floating layer: an <img>, or for video
- *  slides a <video> parked on `time` (falls back to the poster if slow). */
+/** The gallery's first picture: an <img>, or for video slides a <video> parked
+ *  on `time` (falls back to the poster image if slow). */
 async function galleryCopy(slide: HTMLElement, time: number | null, maxWait: number) {
   const vid = slide.querySelector<HTMLVideoElement>('video');
-  const base = { position: 'absolute', opacity: '0', objectFit: 'fill', maxWidth: 'none', maxHeight: 'none' };
   if (vid) {
     const v = document.createElement('video');
     v.muted = true;
@@ -89,7 +122,6 @@ async function galleryCopy(slide: HTMLElement, time: number | null, maxWait: num
     v.setAttribute('muted', '');
     v.setAttribute('playsinline', '');
     v.src = vid.currentSrc || vid.src;
-    Object.assign(v.style, base);
     const parked = new Promise<boolean>((res) => {
       v.addEventListener(
         'loadeddata',
@@ -103,72 +135,52 @@ async function galleryCopy(slide: HTMLElement, time: number | null, maxWait: num
     });
     v.load();
     const ok = await Promise.race([parked, wait(maxWait).then(() => false)]);
-    if (ok) return { el: v as HTMLElement, nw: v.videoWidth, nh: v.videoHeight, video: v, real: vid };
+    if (ok) return { el: layer(v, 93), nw: v.videoWidth, nh: v.videoHeight, video: v, real: vid };
   }
   const realImg = slide.querySelector('img');
-  const src = vid ? vid.poster : realImg!.currentSrc || realImg!.src;
   const im = new Image();
-  im.src = src;
+  im.src = vid ? vid.poster : realImg!.currentSrc || realImg!.src;
   await Promise.race([im.decode().catch(() => {}), wait(maxWait)]);
   if (!(im.complete && im.naturalWidth)) return null;
-  Object.assign(im.style, base);
-  return { el: im as HTMLElement, nw: im.naturalWidth, nh: im.naturalHeight, video: null, real: vid };
+  return { el: layer(im, 93), nw: im.naturalWidth, nh: im.naturalHeight, video: null, real: vid };
 }
 
 /** Runs the phone morph. `go` performs the route change (synchronously). */
 export async function flipToWorkshop(cardFrame: HTMLElement, go: () => void) {
-  const frameBox = cardFrame.getBoundingClientRect();
-  const fromRadius = getComputedStyle(cardFrame).borderRadius;
+  const start = toBox(cardFrame.getBoundingClientRect());
   const align = (cardFrame.dataset.align ?? '0,0,1,1').split(',').map(Number);
   const look = LOOKS[cardFrame.dataset.look ?? 'none'] ?? 'none';
+  const lifted = grow(start, start, LIFT);
+  const rStart = radii(cardFrame, start.w, start.h);
+  const rLift = radii(cardFrame, start.w, start.h, LIFT);
 
-  // The floating box starts exactly over the card frame; children use its local coords.
   const copy = cardCopy(cardFrame);
-  const local = (b: Box, origin: Box): Box => ({ x: b.x - origin.x, y: b.y - origin.y, w: b.w, h: b.h });
-  const start: Box = { x: frameBox.left, y: frameBox.top, w: frameBox.width, h: frameBox.height };
-  const cardContent = local(copy.content, start);
-  // Gallery picture laid exactly over the card picture (same subject, same spot).
+  // Gallery photo laid exactly over the card photo (same subject, same spot).
   const aligned: Box = {
-    x: cardContent.x + align[0] * cardContent.w,
-    y: cardContent.y + align[1] * cardContent.h,
-    w: align[2] * cardContent.w,
-    h: align[3] * cardContent.h,
+    x: copy.content.x + align[0] * copy.content.w,
+    y: copy.content.y + align[1] * copy.content.h,
+    w: align[2] * copy.content.w,
+    h: align[3] * copy.content.h,
   };
 
   const veil = document.createElement('div');
   Object.assign(veil.style, { position: 'fixed', inset: '0', zIndex: '90', background: 'var(--cream, #faf3eb)', opacity: '0', pointerEvents: 'none' });
-  const fly = document.createElement('div');
-  Object.assign(fly.style, {
-    position: 'fixed',
-    zIndex: '91',
-    ...px(start),
-    borderRadius: fromRadius,
-    overflow: 'hidden',
-    pointerEvents: 'none',
-    background: 'var(--sand, #efe2d3)',
-    willChange: 'transform, left, top, width, height, border-radius',
-    // iOS Safari loses the rounded clip (or drops the picture entirely) on moving
-    // children of a transformed overflow:hidden box unless it gets its own mask.
-    isolation: 'isolate',
-    webkitMaskImage: '-webkit-radial-gradient(white, black)',
-    maskImage: 'radial-gradient(white, black)',
-  });
-  fly.append(copy.el);
-  document.body.append(veil, fly);
+  // Plain backing shape (fills any gap where a photo doesn't cover the frame).
+  const base = layer(document.createElement('div'), 91);
+  base.style.background = 'var(--sand, #efe2d3)';
+  Object.assign(base.style, kf(start, start, rStart));
+  Object.assign(copy.el.style, kf(copy.content, start, rStart));
+  document.body.append(veil, base, copy.el);
   cardFrame.style.visibility = 'hidden';
-  const cleanup = () => {
-    veil.remove();
-    fly.remove();
-  };
+  const layers: HTMLElement[] = [veil, base, copy.el];
+  const cleanup = () => layers.forEach((l) => l.remove());
 
   // 1. lift
+  const opts = { duration: T_LIFT, easing: EASE_LIFT, fill: 'forwards' as const };
   veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: T_LIFT, easing: 'ease', fill: 'forwards' });
-  const lifted = { transform: `scale(${LIFT})`, boxShadow: '0 30px 60px -24px rgba(28,27,25,0.45)' };
-  await fly.animate([{ transform: 'scale(1)', boxShadow: '0 0 0 rgba(28,27,25,0)' }, lifted], {
-    duration: T_LIFT,
-    easing: EASE_LIFT,
-    fill: 'forwards',
-  }).finished;
+  base.animate([kf(start, start, rStart), kf(lifted, lifted, rLift)], opts);
+  await copy.el.animate([kf(copy.content, start, rStart), kf(grow(copy.content, start, LIFT), lifted, rLift)], opts).finished;
+  const alignedL = grow(aligned, start, LIFT);
 
   // 2. load
   go();
@@ -178,39 +190,40 @@ export async function flipToWorkshop(cardFrame: HTMLElement, go: () => void) {
   if (!galleryFrame || !slide) return cleanup();
   galleryFrame.style.visibility = 'hidden';
   const g = await galleryCopy(slide, copy.time, 700);
-
-  // Where the carousel draws its first picture, and its frame.
   await frame();
-  const toFrame = galleryFrame.getBoundingClientRect();
-  const end: Box = { x: toFrame.left, y: toFrame.top, w: toFrame.width, h: toFrame.height };
-  const toRadius = getComputedStyle(galleryFrame).borderRadius;
+  const end = toBox(galleryFrame.getBoundingClientRect());
+  const rEnd = radii(galleryFrame, end.w, end.h);
   const realMedia = slide.querySelector<HTMLElement>('img, video')!;
 
+  // 3. align & cross-fade in place
+  let mover: HTMLElement = copy.el;
+  let from = grow(copy.content, start, LIFT);
+  let to: Box | null = null;
   if (g) {
-    // 3. align & cross-fade in place
-    Object.assign(g.el.style, px(aligned), { filter: look });
-    fly.append(g.el);
+    Object.assign(g.el.style, kf(alignedL, lifted, rLift), { filter: look, opacity: '0' });
+    document.body.append(g.el);
+    layers.push(g.el);
     await frame();
     await g.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: T_SWAP, easing: 'ease', fill: 'forwards' }).finished;
     copy.el.remove();
+    mover = g.el;
+    from = alignedL;
+    to = contentBox(realMedia, g.nw, g.nh);
+  } else {
+    // No gallery picture in time: the card picture grows to cover the carousel frame.
+    const s = Math.max(end.w / from.w, end.h / from.h);
+    to = { x: end.x + (end.w - from.w * s) / 2, y: end.y + (end.h - from.h * s) / 2, w: from.w * s, h: from.h * s };
   }
 
   // 4. grow into the carousel
-  const flight = fly.animate(
-    [
-      { ...px(start), borderRadius: fromRadius, ...lifted },
-      { ...px(end), borderRadius: toRadius, transform: 'scale(1)', boxShadow: '0 0 0 rgba(28,27,25,0)' },
-    ],
-    { duration: T_FLY, easing: EASE_FLY, fill: 'forwards' },
-  );
+  const fly = { duration: T_FLY, easing: EASE_FLY, fill: 'forwards' as const };
+  base.animate([kf(lifted, lifted, rLift), kf(end, end, rEnd)], fly);
+  const moverKf: Keyframe[] = [kf(from, lifted, rLift), kf(to, end, rEnd)];
   if (g) {
-    const target = local(contentBox(realMedia, g.nw, g.nh), end);
-    g.el.animate([{ ...px(aligned), filter: look }, { ...px(target), filter: 'none' }], {
-      duration: T_FLY,
-      easing: EASE_FLY,
-      fill: 'forwards',
-    });
+    moverKf[0].filter = look;
+    moverKf[1].filter = 'none';
   }
+  const flight = mover.animate(moverKf, fly);
   veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T_FLY * 0.75, delay: T_FLY * 0.2, easing: 'ease', fill: 'forwards' });
   await flight.finished;
 
@@ -223,9 +236,10 @@ export async function flipToWorkshop(cardFrame: HTMLElement, go: () => void) {
     } catch {}
   }
   galleryFrame.style.visibility = '';
+  base.remove();
   await frame();
   await frame();
-  await fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: g ? 180 : 320, easing: 'ease', fill: 'forwards' }).finished;
+  await mover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: g ? 180 : 320, easing: 'ease', fill: 'forwards' }).finished;
   cleanup();
   real?.play().catch(() => {});
 }
